@@ -1,0 +1,37 @@
+# Lean 4 / Lake build & package caches
+.lake/
+lean_verification/.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# LaTeX intermediate & log files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+missfont.log
+
+# Local journal submission staging folder (kept locally, excluded from GitHub)
+submission_package/
+
+# Legacy pre-revision draft files in local workspace
+/fig1.jpg
+/fig2.jpg
+/the_loop_that_binds_itself.tex
+/the_loop_that_binds_itself.pdf
+/the_loop_that_binds_itself(1).pdf
+/the_loop_that_binds_itself(2).pdf
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

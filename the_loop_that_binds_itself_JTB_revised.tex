@@ -1,0 +1,1246 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% CORE TYPOGRAPHY, GEOMETRY, AND JOURNAL-STYLE PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage[a4paper,margin=0.92in,headheight=14pt]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage{authblk}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\/\do-\do\_}
+% Uncomment the two lines below if line numbering is desired for peer review:
+% \usepackage{lineno}
+% \linenumbers
+
+% Allow both project root and figures/ subdirectory for Overleaf & local builds
+\graphicspath{{./}{figures/}}
+
+% Allow multi-line display equations to break gracefully across pages if needed
+\allowdisplaybreaks[2]
+
+% Clean Float Placement Parameters (keeps large figures top/bottom without cascades)
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% Consistent List & Section Rhythm
+\setlist[enumerate]{leftmargin=1.8em, itemsep=2.5pt, topsep=4pt, parsep=1.5pt}
+\setlist[itemize]{leftmargin=1.6em, itemsep=2.0pt, topsep=3pt, parsep=1.5pt}
+
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{6pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{4pt plus 1pt}
+
+% Subtle Running Headers & Footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{P. Azadi}}
+\fancyhead[R]{\small\textit{The Loop That Binds Itself}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% Caption Styling
+\captionsetup{font=small,labelfont=bf,skip=6pt,width=0.98\textwidth}
+
+% Custom Column Helpers for Flush-Width Tables
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\mhead}[2]{\begin{tabular}{@{}c@{}}\textbf{#1}\\\textbf{#2}\end{tabular}}
+
+% Code Listing Configuration for Appendix
+\definecolor{codegreen}{rgb}{0,0.52,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.0,0.3,0.7}
+\definecolor{backcolour}{rgb}{0.975,0.975,0.975}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{purple},
+    aboveskip=4pt,
+    belowskip=4pt,
+    basicstyle=\ttfamily\scriptsize\linespread{0.95}\selectfont,
+    breakatwhitespace=true,
+    breaklines=true,
+    captionpos=t,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{black!20},
+    xleftmargin=12pt,
+    xrightmargin=4pt
+}
+\lstset{style=pythonstyle}
+
+% Hyperref Configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdftitle={The Loop That Binds Itself: Where Automation Ends and Autonomy Begins},
+    pdfauthor={Poria Azadi}
+}
+
+% Formal Mathematical Environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{thesis}[theorem]{Thesis}
+\newtheorem{remark}[theorem]{Remark}
+
+% Title and Author Metadata
+\title{\Large\textbf{The Loop That Binds Itself: Where Automation Ends and Autonomy Begins}}
+
+\author{Poria Azadi}
+\affil{\small Institute of Biochemistry and Biophysics (IBB), University of Tehran, Tehran, Iran \\ \vspace{0.2em} \texttt{poria.azadi@ut.ac.ir}}
+
+\date{}
+
+\begin{document}
+
+% ============================================================================
+% TITLE, ABSTRACT, AND FRONT MATTER
+% ============================================================================
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.4em}
+
+\begin{abstract}
+\noindent Conflating automation with autonomy across artificial intelligence, robotics, and cybernetics stems from treating agency as a continuous spectrum of algorithmic complexity. This paper establishes a formal demarcation between automated artifacts and autonomous living agents within a unified slow--fast dynamical framework. In first-order automation, fast states track exogenous setpoints or optimize designer-specified loss functions, while slow hardware constraints perform zero internal self-fabrication and rely entirely on external maintenance. By contrast, biological autonomy is grounded in an endogenous viability kernel defined as the complement of the basin of structural extinction far from thermodynamic equilibrium. We formalize this divide across two interconnected tiers: basic constitutive autonomy, where a minimal closed catalytic and boundary core sustains dynamic kinetic stability above a critical saddle-node bifurcation threshold, and extended agential autonomy, which integrates second-order regulation, template memory, and viability-coupled causal states. Across the fast micro-timescale, quasi-stationary state spaces support derived physical setpoints, conditional computational irreducibility, and endogenous semiotic valuation orthogonal to statistical complexity. Across the slow macro-timescale, the framework unifies five major closure traditions, proves that stress-gated ultrastable exploration rescues viability during existential crises, and shows how recruiting unrepresented physical affordances expands functional state descriptions into the adjacent possible. Finally, a free-energy-weighted autonomy index classifies borderline biological cases while demonstrating why in-silico software systems remain strictly heteronomous.
+\end{abstract}
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} Biological Autonomy; Closure of Constraints; Slow--Fast Dynamical Systems; Viability Theory; Open-Ended Evolution
+
+\vspace{0.55em}
+\noindent\textbf{Highlights:}
+\begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item Coupled slow-fast constraint closure defines endogenous viability kernels.
+    \item Saddle-node bifurcation separates living persistence from thermal collapse.
+    \item Stress-gated ultrastable exploration rescues viability across crises.
+    \item An energy-weighted autonomy index and Lean 4 proofs classify AI and life.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.2em}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction: The Categorical Fallacy of Machine Autonomy}
+\label{sec:intro}
+
+In contemporary discourse across cybernetics, robotics, and artificial intelligence, the terms \textit{automation} and \textit{autonomy} are routinely treated as points along a continuous spectrum of operational sophistication. According to this prevailing engineering view, a bimetallic thermostat represents low-level automation, an adaptive cruise-control system occupies an intermediate tier, and a deep reinforcement learning agent or large multimodal foundation model approaches genuine autonomy. Treating this spectrum as purely continuous, however, rests upon an ontological and epistemological category error. By equating autonomy with the statistical complexity of input--output mappings or the degrees of freedom of an optimization algorithm, modern systems science obscures the physical and causal divide separating an automated artifact from an autonomous living organism \citep{rosen1991life, moreno2015biological}.
+
+Etymologically and conceptually, the divergence is sharp. \textit{Automation} derives from the Greek \textit{automatos} (self-acting or spontaneous movement), denoting a mechanism that executes state transitions following externally configured rules. An automated system is fundamentally \textit{heteronomous}: its governing architecture, structural boundaries, and criteria for success or failure are inscribed into it by an external designer. \textit{Autonomy}, by contrast, compounds \textit{autos} (self) and \textit{nomos} (law or custom). An autonomous entity is not merely self-moving; it is \textit{self-normative} (both norm-establishing and norm-following) and \textit{self-maintaining}, generating and sustaining the physical constraints and functional norms through which its own dynamics are regulated \citep{varela1979principles, barandiaran2009defining, barandiaran2014normativity}.
+
+At the heart of this distinction lies the problem of \textit{intrinsic versus extrinsic normativity}. When an industrial robot malfunctions or a self-driving vehicle collides with an obstacle, nothing internally pathological has occurred from the perspective of the physical laws governing its silicon circuitry or mechanical actuators. Transistor voltages and mechanical momenta merely follow trajectories dictated by electromagnetism and classical mechanics; designating an event as an ``error'' or ``failure'' belongs solely to the interpretive frame of the external observer who specified the objective function \citep{pattee1995artificial}. Conversely, for a biological organism, normativity is woven directly into the conditions of its material persistence. If a bacterium fails to regulate its osmotic pressure or metabolic flux, the resulting state transition drives the physical dissolution of the system itself. In living systems, norms are endogenous because the continuation of the system's organization is the causal consequence of its own activity \citep{mossio2009organizational, di2005autopoiesis}.
+
+To disentangle autonomy from automation without appealing to vitalistic metaphors, we formulate both regimes within a unified cybernetic and biophysical framework grounded in \textbf{coupled slow--fast dynamical systems}. In this framework, fast metabolic and sensorimotor state variables $x(t)$ interact with slow structural and catalytic constraints $\Theta(t)$ across two coupled timescales:
+\begin{enumerate}
+    \item \textbf{Constitutive Slow--Fast Core and Micro-Scale Regulation ($\tau_{\text{micro}}$):} Section~\ref{sec:cybernetics} establishes the coupled slow--fast formalism, contrasting exogenous setpoints against derived physical setpoints \citep{yi2000robust, farnsworth2025homeostatic} and proving analytically how a minimal closed catalytic and boundary core sustains Dynamic Kinetic Stability (DKS) \citep{pross2011toward, pross2012what} and generates an endogenous \textit{viability kernel} $\mathcal{K}_v$ above a critical environmental bifurcation threshold. Section~\ref{sec:micro} then examines the quasi-stationary physiological window $\tau_{\text{micro}}$, connecting computational irreducibility \citep{wolfram2002new, azadi2025computational}, representational self-modeling \citep{azadi2026genesis}, formal computational mechanics \citep{crutchfield2012between}, and thermodynamic semantic information \citep{kolchinsky2018semantic} into a viability-coupled semiotic valuation $\mathcal{V}_{\text{endo}}$.
+    \item \textbf{Macro-Scale Constraint Closure, Adaptation, and Borderline Classification ($\tau_{\text{macro}}$):} Section~\ref{sec:macro} synthesizes five major theoretical-biology closure paradigms \citep{rosen1991life, maturana1980autopoiesis, kauffman2000investigations, montevil2015biological, pattee1982cell}, proves analytically and numerically how stress-gated ultrastable exploration rescues viability during environmental crises \citep{ashby1952design}, and distinguishes fixed-language computational irreducibility from language-relative non-prestatability in open-ended evolution \citep{longo2012no, kauffman2019world}. Finally, Section~\ref{sec:discussion} introduces a free-energy-weighted autonomy index $\chi_{\text{auto}}$ to classify graded biological borderline cases and establish why in-silico software systems remain strictly heteronomous artifacts.
+\end{enumerate}
+
+\paragraph{Machine-Checked Formal Verification.}
+To guarantee mathematical precision across this interdisciplinary synthesis, all algebraic, bifurcation, spectral, Lyapunov-landscape, computability-reduction, semiotic-identity, deterministic grace-time and Markov-bound, and auxotrophic formulas across Sections~\ref{sec:cybernetics}--\ref{sec:discussion} are machine-checked in \textbf{Lean~4} (\texttt{v4.37.0-rc1}) with Mathlib (100 theorems and lemmas across five modules in \texttt{lean\_verification/}, compiling cleanly with zero \texttt{sorry} placeholders under the standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), while classical continuum theorems---specifically Fenichel's invariant-manifold persistence theorem and the Dambis--Dubins--Schwarz martingale time-change---are invoked via their standard literature proofs (see Appendix~\ref{sec:appendix_code} and Table~\ref{tab:verification_map}).
+
+% ============================================================================
+% SECTION 2: CYBERNETICS RECONSTRUCTED
+% ============================================================================
+\section{Cybernetics Reconstructed: Coupled Slow--Fast Dynamics and Endogenous Viability Kernels}
+\label{sec:cybernetics}
+
+\subsection{Anatomy of First-Order Cybernetic Automation}
+
+Let us first formalize an automated control system within classical and modern control theory \citep{wiener1948cybernetics, ashby1956introduction}. Consider a continuous-time dynamical system operating within a pre-defined, finite-dimensional state space $\mathcal{X} \subset \mathbb{R}^n$. The closed-loop architecture comprises a physical plant, a sensor mapping, a comparator or objective evaluator, and an actuating controller:
+\begin{equation}
+\begin{cases}
+\dot{x}(t) = f\big(x(t), u(t), d(t); \Theta_p\big), & x(t) \in \mathcal{X} \subset \mathbb{R}^n \quad \text{(Plant Dynamics)} \\
+y(t) = h\big(x(t); \Theta_s\big), & y(t) \in \mathcal{Y} \subset \mathbb{R}^m \quad \text{(Observation Mapping)} \\
+e(t) = r_{\text{ext}}(t) - y(t), & r_{\text{ext}}(t) \in \mathcal{Y} \quad \text{(Exogenous Error Signal)} \\
+u(t) = g\big(e(t); \Theta_c\big), & u(t) \in \mathcal{U} \subset \mathbb{R}^k \quad \text{(Control Law)}
+\end{cases}
+\label{eq:automation_loop}
+\end{equation}
+where $u(t)$ is the control input vector, $d(t) \in \mathcal{D}$ represents environmental perturbations, $r_{\text{ext}}(t)$ is the externally specified reference trajectory, and $\Theta = (\Theta_p, \Theta_s, \Theta_c) \in \pmb{\Theta}$ denotes the material constraints (e.g., mechanical geometries, circuit resistances, silicon transistors, and neural network hardware) that parameterize the mappings $f$, $h$, and $g$.
+
+Even when Eq.~\eqref{eq:automation_loop} is generalized to stochastic optimal control, Model Predictive Control (MPC), or Deep Reinforcement Learning (Deep RL)---where $e(t)$ is replaced by minimizing an expected cost functional $J(\pi) = \mathbb{E}_{\pi}\big[\int_0^\infty e^{-\nu t} \mathcal{L}(x(t), u(t))\,dt\big]$ ($\nu > 0$) subject to a designer-specified Control Barrier Function (CBF) defining a ``safe set'' $K_{\text{ext}} \subset \mathcal{X}$ \citep{ames2019control}---three structural features characterize heteronomous automation:
+\begin{enumerate}
+    \item \textbf{Exogenous Normativity:} The reference $r_{\text{ext}}(t)$, loss functional $\mathcal{L}(x, u)$, or safe set $K_{\text{ext}}$ is stipulated by an external designer.
+    \item \textbf{Lack of Internal Constraint Fabrication:} While all physical hardware undergoes slow entropic wear at rate $\Gamma(\Theta) > \mathbf{0}$, the internal state dynamics $x(t)$ of the machine perform zero material work to synthesize or repair $\Theta$ ($\mathcal{W}_{\text{int}}(x, \Theta) \equiv \mathbf{0}$). Operational constancy ($\dot{\Theta} \approx \mathbf{0}$) is maintained solely via an exogenous maintenance and fabrication flux $\mathcal{R}_{\text{ext}}(t)$ supplied by human engineers and factories.
+    \item \textbf{Prestatability of the Functional State Space:} The state space $\mathcal{X}$, observation space $\mathcal{Y}$, and action space $\mathcal{U}$ are fixed \textit{a priori} by the engineering specification.
+\end{enumerate}
+
+\subsection{Primary Exogenous Setpoints versus Derived Endogenous Setpoints in Biology}
+
+When moving from engineered artifacts to biological systems, one must avoid two opposite extremes: either projecting Eq.~\eqref{eq:automation_loop} onto organisms as if a global external setpoint governed life, or claiming that biological networks never employ explicit setpoints or integral feedback at all.
+
+Molecular systems biology has established that specific physiological modules implement integral feedback control with well-defined kinetic setpoints. The classic example is bacterial chemotaxis in \textit{Escherichia coli} \citep{barkai1997robustness, yi2000robust}, where the methylation level $m$ of transmembrane chemoreceptors is regulated by the opposing catalytic activities of methyltransferase CheR and methylesterase CheB. Under Barkai--Leibler kinetics---assuming CheR operates at zero-order saturation on inactive receptors at rate $k_R [\text{CheR}]$ while phosphorylated $\text{CheB}_p$ acts specifically on active receptor complexes $A$---methylation dynamics follow $\dot{m} = k_R [\text{CheR}] - k_B [\text{CheB}_p] A$, enforcing robust adaptation of steady-state receptor activity toward $A^* = \frac{k_R [\text{CheR}]}{k_B [\text{CheB}_p]}$ independently of ambient ligand concentration within the non-saturated operating regime \citep{yi2000robust}.
+
+Recently, \citet{farnsworth2025homeostatic} underscored that homeostatic setpoints in living organisms are fundamentally physical and structural rather than abstract computational targets: setpoints emerge directly from reaction kinetics, receptor affinities, and enzyme concentrations. Building upon this insight, we formalize the distinction between a \textbf{primary exogenous setpoint} ($r_{\text{ext}}$) and a \textbf{derived endogenous setpoint} ($r_{\text{der}}(\Theta)$):
+\begin{enumerate}
+    \item In a thermostat or automated robot, $r_{\text{ext}}$ is the ultimate origin of normativity in the loop; the device exists to track $r_{\text{ext}}$.
+    \item In \textit{E. coli}, the setpoint $r_{\text{der}}(\Theta) \equiv A^* = \frac{k_R \Theta_{\text{CheR}}}{k_B \Theta_{\text{CheB}}}$ is not an independent scalar injected from outside; it is a \textit{derived algebraic function of the slow catalytic constraints} $\Theta = (\Theta_{\text{CheR}}, \Theta_{\text{CheB}}, \dots)$ that the cell itself must continuously transcribe, translate, and protect from proteolysis using metabolic free energy \citep{farnsworth2025homeostatic}.
+    \item Crucially, as emphasized in the cybernetics of ultrastability \citep{ashby1952design}, adaptive agency \citep{di2005autopoiesis}, and second-order biological regulation \citep{bich2016biological}, derived setpoints are subordinate to global organismal survival. Under severe starvation or metabolic stress, second-order regulatory pathways modulate gene expression and phosphorylation to shift $\Theta_{\text{CheR}}/\Theta_{\text{CheB}}$, thereby altering $r_{\text{der}}(\Theta)$ to preserve the viability of the cell as a whole.
+\end{enumerate}
+
+\subsection{Coupled Slow--Fast Dynamics of States and Constraints}
+
+In standard viability theory \citep{aubin1991viability} and engineering Control Barrier Functions \citep{ames2019control}, the viable or safe set $K \subset \mathcal{X}$ is defined \textit{a priori} by the modeler. Writing $\dot{x} \in F(x, u)$ with a pre-assigned set $K$ cannot distinguish an autonomous cell from a drone programmed to remain inside a safe flight envelope. For the viability kernel $\mathcal{K}_v$ to be genuinely \textit{endogenous}, $K$ and its boundary $\partial K$ must emerge from the self-maintenance dynamics of the constraints themselves.
+
+We formalize this by modeling any candidate physical system as a \textbf{coupled slow--fast dynamical system} over the joint state--constraint space $\mathcal{X} \times \pmb{\Theta} \subset \mathbb{R}_{\ge 0}^n \times \mathbb{R}_{\ge 0}^m$ (Figure~\ref{fig:architecture}):
+\begin{equation}
+\begin{cases}
+\dot{x}(t) = f\big(x(t), u(t), d(t); \Theta(t)\big), & \text{(Fast state dynamics at } \tau_{\text{micro}}\text{)} \\[5pt]
+\dot{\Theta}(t) = \varepsilon \Big[ \mathcal{W}_{\text{int}}\big(x(t), \Theta(t)\big) - \Gamma\big(\Theta(t)\big) + \mathcal{R}_{\text{ext}}(t) \Big], & \text{(Slow constraint dynamics at } \tau_{\text{macro}}\text{)}
+\end{cases}
+\label{eq:slow_fast_master}
+\end{equation}
+where $0 < \varepsilon \equiv \frac{\tau_{\text{micro}}}{\tau_{\text{macro}}} \ll 1$ is the dimensionless timescale ratio, $d(t) \in \mathcal{D}$ is a bounded environmental disturbance trajectory, and $u(t) \in U(x(t), \Theta(t))$ is the regulatory action generated by regulatory sub-constraints $\mathcal{C}_{\text{reg}} \subset \Theta$. Here, each slow coordinate $\Theta_j(t)$ measures the physical abundance of functional constraint class $C_j$, $\mathcal{W}_{\text{int}} : \mathcal{X} \times \pmb{\Theta} \to \mathbb{R}_{\ge 0}^m$ is the internal constraint-fabrication flux driven by thermodynamic work extracted from $x$, $\Gamma : \pmb{\Theta} \to \mathbb{R}_{\ge 0}^m$ is the spontaneous degradation rate of the physical constraints, and $\mathcal{R}_{\text{ext}}(t) \in \mathbb{R}_{\ge 0}^m$ is any external fabrication/repair flux supplied by outside agents.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.84\textwidth]{fig1.jpg}
+\caption{\textbf{Architectural demarcation between cybernetic automation and biological autonomy.} \textbf{(Left)} In a heteronomous automated system, physical hardware $\Theta$ undergoes entropic degradation $\Gamma(\Theta) > 0$ while performing zero internal work for self-fabrication ($\mathcal{W}_{\text{int}} = 0$), relying on external repair $\mathcal{R}_{\text{ext}}$ and an exogenous setpoint $r$. \textbf{(Right)} In an autonomous biological cell enclosed by a self-assembled boundary $\mathcal{B}$, rapid fluxes $x(t)$ channel thermodynamic free energy into internal work $\mathcal{W}_{\text{int}}$ that continuously repairs catalytic constraints $\Theta(t)$ and boundary $\mathcal{B}$ against spontaneous decay $\Gamma(\Theta)$ without external maintenance ($\mathcal{R}_{\text{ext}} = 0$), generating endogenous viability and derived physical setpoints $r_{\text{der}}(\Theta)$.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{assumption}[Kinetic Constraint Turnover and Positive Invariance in Aqueous Media]
+\label{ass:decay}
+For active, non-vitrified macromolecular or soft-matter constraints operating in aqueous solution at physiological temperatures ($T > 0$), thermal fluctuations and spontaneous hydrolysis impose a strictly positive basal degradation rate that vanishes component-wise whenever a constraint reaches zero:
+\begin{equation}
+\forall \Theta \in \mathbb{R}_{\ge 0}^m, \quad
+\Big(\Theta_j > 0 \implies \Gamma_j(\Theta) \ge \gamma_{j,\min} \Theta_j > 0\Big)
+\quad\text{and}\quad
+\Big(\Theta_k = 0 \implies \Gamma_k(\Theta) = 0\Big).
+\label{eq:second_law_decay}
+\end{equation}
+(In dormant or vitrified states such as bacterial endospores or cryptobiosis analyzed in Section~\ref{sec:autonomy_index}, cytoplasmic glass transition kinetically suppresses $\gamma_{j,\min} \to \varepsilon_{\text{glass}} \gamma_{j,\min}$ with $0 < \varepsilon_{\text{glass}} \ll 1$, arresting turnover over laboratory timescales.) We assume further that $f$ preserves $\mathcal{X} \subset \mathbb{R}_{\ge 0}^n$ and that $\mathcal{W}_{\text{int}} \ge \mathbf{0}$ and $\Gamma$ are locally Lipschitz on $\mathcal{X} \times \mathbb{R}_{\ge 0}^m$. By Picard--Lindel\"of uniqueness and Gr\"onwall's lemma, $\mathbb{R}_{\ge 0}^m$ is positively invariant and the extinction manifold $\mathcal{D}_{\text{death}}$ defined below is strictly absorbing under $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$ (whereas a nonzero boundary decay rate $\Gamma_k(\Theta) > 0$ at $\Theta_k = 0$ would drive negative excursions out of $\mathbb{R}_{\ge 0}^m$).
+\end{assumption}
+
+To prevent simple autocatalytic reactants in externally walled containers (such as a replicator $A + X \to 2X$ inside a continuous-flow stirred tank reactor) from trivially satisfying the definition of autonomy, we formally define the role of constraints, spatial boundaries, and minimal closure \citep{montevil2015biological, moreno2015biological}:
+
+\begin{definition}[Catalytic Constraints, Minimal Closed Core $I_{\text{core}}$, and Boundary $\mathcal{B}$]
+\label{def:constraints_and_core}
+In the slow--fast system~\eqref{eq:slow_fast_master}:
+\begin{enumerate}
+    \item \textbf{Catalytic Constraint Property:} A slow variable $\Theta_j$ (abundance of constraint class $C_j$) acts as a \emph{constraint} on the fast dynamics $f$ if $\frac{\partial f}{\partial \Theta_j} \not\equiv \mathbf{0}$ while $\Theta_j$ is conserved at the fast timescale $\tau_{\text{micro}}$ ($\lim_{\varepsilon \to 0} \dot{\Theta}_j = 0$).
+    \item \textbf{Minimal Constraint-Closed Core ($I_{\text{core}}$):} A non-empty index set $I_{\text{core}} \subseteq \{1, \dots, m\}$ (with corresponding constraint sub-vector $\Theta_{\text{core}}$) forms a \emph{minimal closed constraint core} if: (i) for every $j \in I_{\text{core}}$, the internal synthesis flux $\mathcal{W}_{\text{int}, j}(x, \Theta)$ depends catalytically on $\Theta_{\text{core}}$ such that $\mathcal{W}_{\text{int}, j}(x, \Theta) = 0$ whenever $\Theta_{\text{core}} \in \mathcal{D}_{\text{death}} \coloneqq \{ \Theta \in \pmb{\Theta} \mid \exists k \in I_{\text{core}} \text{ s.t. } \Theta_k = 0 \}$, and (ii) no proper non-empty subset $I' \subsetneq I_{\text{core}}$ can sustain $\mathcal{W}_{\text{int}, j} \ge \Gamma_j$ for all $j \in I'$ when $\Theta_{I_{\text{core}} \setminus I'} = \mathbf{0}$. When biochemical redundancy occurs via distinct isoforms or duplicate alleles performing an equivalent catalytic role, indices in $I_{\text{core}}$ denote aggregated functional equivalence classes ($\Theta_M = \sum_{r \in M} \Theta_r$), so extinguishing one redundant isoform leaves $\Theta_M > 0$ and preserves viability unless the entire functional class fails ($\Theta_M = 0$).
+    \item \textbf{Self-Assembled Spatial Boundary ($\mathcal{B}$):} The minimal core $I_{\text{core}}$ must contain at least one boundary constraint $\mathcal{B} \subset \Theta_{\text{core}}$ (e.g., a semi-permeable lipid vesicle) that spatially encloses the internal metabolic pool $x(t)$ and bounds passive diffusive loss $d_x(\mathcal{B}) < \infty$, such that $\lim_{\Theta_{\mathcal{B}} \to 0} d_x(\Theta_{\mathcal{B}}) = \infty$ (complete diffusive dissipation into the medium upon boundary rupture).
+\end{enumerate}
+\end{definition}
+
+Now let $\Pi_{\text{causal}}$ denote the class of causal state-feedback regulatory strategies $\pi : (x(t), \Theta(t)) \mapsto u(t) \in U(x(t), \Theta(t))$ (a canonical subclass of non-anticipative strategies in Aubin's discriminating-kernel framework). Under $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$, Assumption~\ref{ass:decay} guarantees that $\mathcal{D}_{\text{death}}$ forms an absorbing extinction boundary. Under an environmental regime $\mathcal{E}$ (specifying ambient substrate levels and the set $\mathcal{D}$ of admissible measurable disturbance trajectories $d : [0, \infty) \to D$), the \textbf{basin of structural extinction} $\mathcal{B}_{\text{extinct}}(\mathcal{E})$ is the set of initial states from which no causal regulatory strategy can prevent at least one core constraint from decaying to zero asymptotically:
+\begin{equation}
+\begin{aligned}
+\mathcal{B}_{\text{extinct}}(\mathcal{E}) \coloneqq \Big\{\, (x_0, \Theta_0) \in \mathcal{X} \times \pmb{\Theta} \;\Big|\;
+&\forall \pi \in \Pi_{\text{causal}}, \; \exists d(\cdot) \in \mathcal{D} \\
+&\text{s.t. } \liminf_{t \to \infty} \min_{j \in I_{\text{core}}} \Theta_j(t) = 0 \,\Big\}.
+\end{aligned}
+\label{eq:extinction_basin}
+\end{equation}
+
+\begin{definition}[Endogenous Viability Kernel]
+\label{def:endogenous_kv}
+For a system satisfying Definition~\ref{def:constraints_and_core} without external fabrication ($\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$), the \textit{endogenous viability kernel} $\mathcal{K}_v(\mathcal{E}) \subset \mathcal{X} \times \pmb{\Theta}$ is the exact set-theoretic complement of the basin of structural extinction:
+\begin{equation}
+\begin{aligned}
+\mathcal{K}_v(\mathcal{E}) &\coloneqq \big(\mathcal{X} \times \pmb{\Theta}\big) \setminus \mathcal{B}_{\text{extinct}}(\mathcal{E}) \\
+&\;= \Big\{\, (x_0, \Theta_0) \in \mathcal{X} \times \pmb{\Theta} \;\Big|\; \exists \pi \in \Pi_{\text{causal}} \text{ s.t. } \forall d(\cdot) \in \mathcal{D}, \; \liminf_{t \to \infty} \min_{j \in I_{\text{core}}} \Theta_j(t) > 0 \,\Big\},
+\end{aligned}
+\label{eq:endogenous_kv}
+\end{equation}
+where $\liminf_{t \to \infty}$ in Eqs.~\eqref{eq:extinction_basin}--\eqref{eq:endogenous_kv} is evaluated in the extended non-negative reals $[0, \infty]$, ensuring exact set-theoretic complementation even for unbounded-above trajectories.
+\end{definition}
+
+When $d(t) \equiv 0$, Eq.~\eqref{eq:endogenous_kv} serves as an asymptotic analog of Aubin's viability kernel; when $d(\cdot) \in \mathcal{D}$ is an adversarial disturbance, it acts as an asymptotic analog of Aubin's \textit{discriminating kernel} under causal feedback strategies \citep{aubin1991viability}, reducing identically to classical finite-distance kernels on closed viable tubes bounded uniformly away from extinction ($\min_{j \in I_{\text{core}}} \Theta_j \ge \delta > 0$). Defining the set-valued velocity map $F(x, \Theta, d) \coloneqq \{ (f(x, u, d; \Theta), \, \varepsilon[\mathcal{W}_{\text{int}}(x, \Theta) - \Gamma(\Theta)]) \mid u \in U(x, \Theta) \}$ under standard Marchaud regularity (upper semicontinuity, non-empty compact convex images, and linear growth), Nagumo's tangential invariance condition on any closed viable domain $K \subseteq \mathcal{K}_v(\mathcal{E})$ (including $\mathcal{K}_v(s)$ itself in our analytical model below, where its separatrix boundary belongs to $\mathcal{K}_v(s)$) takes the form:
+\begin{equation}
+\forall (x, \Theta) \in \partial K, \quad \forall d \in D, \quad F(x, \Theta, d) \cap T_{K}(x, \Theta) \neq \emptyset,
+\label{eq:nagumo_rigorous}
+\end{equation}
+where $T_{K}(x, \Theta)$ is the Bouligand contingent cone at $(x, \Theta)$. No arbitrary external threshold $\theta_{\min}$ or observer-defined safe set $K_{\text{ext}}$ is invoked: the boundary $\partial \mathcal{K}_v(\mathcal{E})$ is the mathematical separatrix dividing self-sustained Dynamic Kinetic Stability ($\mathcal{W}_{\text{int}} \approx \Gamma > \mathbf{0}$; \citealt{pross2011toward, pross2012what}) from asymptotic collapse into $\mathcal{D}_{\text{death}}$.
+
+\paragraph{The Boundary Problem and the Technosphere Objection:}
+Definition~\ref{def:constraints_and_core}(3) also resolves a classic boundary objection: a critic could argue that while a single robot has $\mathcal{W}_{\text{int}} = \mathbf{0}$ and relies on $\mathcal{R}_{\text{ext}} > \mathbf{0}$, one could expand the system boundary to encompass the robot, factory, power grid, and human engineers (the ``Technosphere''), absorbing $\mathcal{R}_{\text{ext}}$ into an internal flux. However, because autonomy requires \textbf{local topological boundary closure} ($\mathcal{B} \subset \Theta_{\text{core}}$ synthesized by the internal work of the enclosed network), one cannot draw an arbitrary imaginary boundary around a robot and a distant factory. A robot and its factory do not share a self-assembled enclosing membrane $\mathcal{B}$ preventing diffusive dissipation of shared intermediates; the technosphere is an \textit{allopoietic} network dependent on the biological autonomy of human agents.
+
+\begin{definition}[Two-Tier Taxonomy: Basic Constitutive versus Extended Agential Autonomy]
+\label{def:two_tier_autonomy}
+Following \citet{ruiz2004basic} and \citet{bich2016biological}, let a system be governed by Eq.~\eqref{eq:slow_fast_master} with $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$:
+\begin{enumerate}
+    \item \textbf{Basic (Constitutive) Autonomy:} A system possesses basic constitutive autonomy if it satisfies Definition~\ref{def:constraints_and_core} (possessing a minimal closed catalytic core $I_{\text{core}}$ and self-assembled boundary $\mathcal{B} \subset \Theta_{\text{core}}$) and there exists at least one admissible environment $\mathcal{E}$ for which its endogenous viability kernel is non-empty ($\mathcal{K}_v(\mathcal{E}) \neq \emptyset$), even when $U = \emptyset$ and template memory $\mathcal{M} = \emptyset$.
+    \item \textbf{Extended (Agential) Autonomy:} A basic autonomous system possesses extended agential autonomy if it additionally incorporates dedicated second-order regulatory constraints $\mathcal{C}_{\text{reg}} \subset \Theta$ (generating active control $u \in U(x, \Theta)$), rate-independent informational templates $\mathcal{M} \subset \Theta$, and viability-coupled causal states ($\mathcal{V}_{\text{endo}} \neq 0$) that actively modulate trajectories to preserve $\Theta \in \mathcal{K}_v(\mathcal{E})$ across fluctuating environments.
+\end{enumerate}
+\end{definition}
+
+\subsection{An Analytical Slow--Fast Model of Basic Autonomy versus Automation}
+\label{sec:toy_model}
+
+To demonstrate how the viability kernel $\mathcal{K}_v$, its lethal boundary $\partial \mathcal{K}_v$, and a derived setpoint $r_{\text{der}}$ emerge analytically from Eq.~\eqref{eq:slow_fast_master}, consider an \textit{intact-vesicle lumped reduction} with one fast internal precursor $x(t) \in \mathbb{R}_{\ge 0}$ and one slow lumped catalytic-boundary constraint $\theta(t) \in \mathbb{R}_{\ge 0}$ in an environment with substrate availability $s > 0$:
+\begin{align}
+\dot{x}(t) &= \underbrace{\frac{s \theta(t)}{K_M + \theta(t)}}_{\text{Catalyzed import}} - \underbrace{d_x x(t)}_{\text{Passive leakage}} - \underbrace{k_w \theta(t) x(t)}_{\text{Constrained work flux}}, \label{eq:toy_fast} \\
+\dot{\theta}(t) &= \varepsilon \Big[ \underbrace{\eta k_w \theta(t) x(t)}_{\mathcal{W}_{\text{int}}(x, \theta)} - \underbrace{\gamma \theta(t)}_{\Gamma(\theta)} + \mathcal{R}_{\text{ext}} \Big], \label{eq:toy_slow}
+\end{align}
+where $K_M, d_x, k_w, \eta, \gamma > 0$ are kinetic and stoichiometric constants, and $0 < \varepsilon \ll 1$. Here, constant permeability $d_x > 0$ captures basal diffusive leakage while vesicle integrity holds (Remark~\ref{rem:boundary_rupture} verifies that incorporating divergent boundary rupture $d_x(\theta) = d_0 + d_B/\theta \to \infty$ as $\theta \to 0^+$ preserves the same fold bifurcation and double-well structure). Notice that $\theta$ satisfies Definition~\ref{def:constraints_and_core}(1): at the fast timescale ($\varepsilon \to 0$), $\theta$ catalyzes import and work extraction without being stoichiometrically consumed in Eq.~\eqref{eq:toy_fast}.
+
+\paragraph{Case 1: Automated Device ($\mathcal{W}_{\text{int}} \equiv 0$, i.e., $\eta = 0$, maintained by $\mathcal{R}_{\text{ext}} = \gamma \theta_0 > 0$).}
+Here, external maintenance fixes $\theta(t) \to \theta_0 > 0$ independently of $x(t)$. Without an external controller, $x(t)$ relaxes linearly to $x_{\text{eq}} = \frac{s \theta_0}{(K_M + \theta_0)(d_x + k_w \theta_0)}$ for any $s \ge 0$. If external maintenance ceases ($\mathcal{R}_{\text{ext}} = 0$), $\dot{\theta} = -\varepsilon \gamma \theta$, and the hardware decays exponentially to $\theta = 0$ for all initial conditions ($\mathcal{K}_v(s) = \emptyset$ for all $s \ge 0$).
+
+\paragraph{Case 2: Basic Autonomous Protocell ($\mathcal{R}_{\text{ext}} = 0$, $\eta > 0$).}
+By Tikhonov's singular perturbation theorem and Fenichel's Geometric Singular Perturbation Theory (GSPT) \citep{tikhonov1952systems, fenichel1979geometric}, in the limit $\varepsilon \to 0$, the fast variable $x(t)$ rapidly relaxes onto the critical slow manifold $\mathcal{M}_0$ defined by $\dot{x} = 0$:
+\begin{equation}
+x^*(\theta) = \frac{s \theta}{(K_M + \theta)(d_x + k_w \theta)}.
+\label{eq:slow_manifold}
+\end{equation}
+Because $\frac{\partial \dot{x}}{\partial x} = -(d_x + k_w \theta) \le -d_x < 0$ everywhere on $\mathbb{R}_{\ge 0}^2$ (with strict inequality $< -d_x$ for $\theta > 0$), $\mathcal{M}_0$ is strictly normally hyperbolic and attracting. Crucially, $x^*(\theta)$ is a strictly \textbf{unimodal (single-peaked) function} on $\theta \in (0, \infty)$ because at low $\theta$, substrate import $\frac{s\theta}{K_M+\theta}$ limits precursor accumulation, whereas at high $\theta$, catalytic work consumption $k_w \theta x$ depletes the precursor pool. Differentiating Eq.~\eqref{eq:slow_manifold} with respect to $\theta$ shows that $x^*(\theta)$ attains its unique global maximum at $\theta_{\max} = \sqrt{\frac{d_x K_M}{k_w}}$, with peak metabolic concentration:
+\begin{equation}
+x^*_{\max}(s) = x^*(\theta_{\max}) = \frac{s}{\left(\sqrt{d_x} + \sqrt{k_w K_M}\right)^2}.
+\label{eq:x_peak}
+\end{equation}
+
+Substituting $x^*(\theta)$ into the slow constraint equation~\eqref{eq:toy_slow} with $\mathcal{R}_{\text{ext}} = 0$ yields the reduced dynamics on the slow manifold:
+\begin{equation}
+\dot{\theta} = \varepsilon \theta \Big[ \eta k_w x^*(\theta) - \gamma \Big] = \varepsilon \theta \left[ \frac{\eta k_w s \theta}{(K_M + \theta)(d_x + k_w \theta)} - \gamma \right].
+\label{eq:reduced_slow}
+\end{equation}
+
+\begin{proposition}[Emergence of Viability Kernel, Derived Setpoint, and Fenichel Separatrix]
+\label{prop:toy_viability}
+For the basic autonomous protocell governed by Eqs.~\eqref{eq:toy_fast}--\eqref{eq:toy_slow} with $\mathcal{R}_{\text{ext}} = 0$ in the singular perturbation regime $0 < \varepsilon \ll 1$:
+\begin{enumerate}
+    \item \textbf{Derived Metabolic Setpoint:} Any non-trivial Dynamic Kinetic Stability equilibrium ($\dot{\theta} = 0$ with $\theta > 0$) requires that the internal precursor concentration equal the exact derived homeostatic value:
+    \begin{equation}
+    x^*(\theta) = r_{\text{der}} \equiv x_{\text{req}} \coloneqq \frac{\gamma}{\eta k_w},
+    \label{eq:derived_setpoint_toy}
+    \end{equation}
+    determined entirely by the system's intrinsic turnover and catalytic parameters $(\gamma, \eta, k_w)$ \citep{farnsworth2025homeostatic}.
+    \item \textbf{Critical Environmental Threshold and Viability Margin:} Setting $x^*(\theta) = x_{\text{req}}$ yields the quadratic equation:
+    \begin{equation}
+    \gamma k_w \theta^2 + \Big[\gamma(d_x + k_w K_M) - \eta k_w s\Big]\theta + \gamma d_x K_M = 0.
+    \label{eq:quadratic_theta}
+    \end{equation}
+    A non-trivial viable regime exists if and only if the peak precursor capacity satisfies $x^*_{\max}(s) \ge x_{\text{req}}$, defining the critical saddle-node bifurcation threshold $s_{\text{crit}}$ and dimensionless \textbf{viability margin} $\mu_v(s)$:
+    \begin{equation}
+    s_{\text{crit}} \coloneqq x_{\text{req}}\left(\sqrt{d_x} + \sqrt{k_w K_M}\right)^2 = \frac{\gamma}{\eta k_w}\left(\sqrt{d_x} + \sqrt{k_w K_M}\right)^2, \qquad \mu_v(s) \coloneqq \frac{s}{s_{\text{crit}}}.
+    \label{eq:s_crit}
+    \end{equation}
+    \item \textbf{Bifurcation and Endogenous Viability Kernel on $\mathcal{M}_0$:}
+    \begin{itemize}
+        \item For $\mu_v(s) < 1$ ($s < s_{\text{crit}}$), Eq.~\eqref{eq:quadratic_theta} has no non-negative real roots ($\theta \ge 0$), $\dot{\theta} < 0$ for all $\theta > 0$, the extinction state $\theta_0^* = 0$ is globally asymptotically stable on $\mathbb{R}_{\ge 0}$, and $\mathcal{K}_v(s) = \emptyset$. Moreover, global exponential collapse $\theta(t) \to 0$ holds in the full two-dimensional system~\eqref{eq:toy_fast}--\eqref{eq:toy_slow} for every $\varepsilon > 0$.
+        \item At the critical fold $\mu_v(s) = 1$ ($s = s_{\text{crit}}$), the discriminant vanishes and the two roots coalesce into a unique non-hyperbolic semi-stable double root $\theta_{\text{crit}}(s_{\text{crit}}) = \theta_{\text{DKS}}(s_{\text{crit}}) = \theta_{\max}$ satisfying $x^*(\theta_{\max}) = x_{\text{req}}$ and $\dot{\theta} \le 0$ everywhere ($\dot{\theta} < 0$ for all $\theta \in (0, \infty) \setminus \{\theta_{\max}\}$), leaving $\mathcal{K}_v(s_{\text{crit}}) \cap \mathcal{M}_0 = \{\theta_{\max}\}$ structurally unstable under any infinitesimal negative fluctuation $\delta s < 0$.
+        \item For $\mu_v(s) > 1$ ($s > s_{\text{crit}}$), the system possesses two positive equilibria $0 < \theta_{\text{crit}}(s) < \theta_{\max} < \theta_{\text{DKS}}(s)$ given by:
+        \begin{equation}
+        \begin{aligned}
+        \theta_{\text{crit},\,\text{DKS}}(s) = \frac{1}{2\gamma k_w}\Big[\,&\eta k_w s - \gamma(d_x + k_w K_M) \\
+        &\mp \sqrt{\big[\eta k_w s - \gamma(d_x + k_w K_M)\big]^2 - 4\gamma^2 d_x k_w K_M}\,\Big].
+        \end{aligned}
+        \label{eq:theta_roots}
+        \end{equation}
+        Here, $\theta_{\text{DKS}}(s)$ is locally asymptotically stable on $\mathcal{M}_0$ (the self-maintaining DKS attractor), whereas $\theta_{\text{crit}}(s)$ is an unstable repeller on $\mathcal{M}_0$.
+    \end{itemize}
+    \item \textbf{Exact Separatrix in the Full 2D Phase Space:} In the full two-dimensional system $(x(t), \theta(t))$ with $0 < \varepsilon \ll 1$, the equilibrium $P_{\text{saddle}}(s) = (x_{\text{req}}, \theta_{\text{crit}}(s))$ is a hyperbolic saddle point whose one-dimensional stable manifold $W^s(P_{\text{saddle}})$ forms the exact endogenous viability boundary $\partial \mathcal{K}_v(s)$. On any compact $x$-interval around $x_{\text{req}}$, Fenichel's invariant-manifold theorem yields the regular asymptotic expansion in $\varepsilon$:
+    \begin{equation}
+    \theta_{\text{sep}}(x; s, \varepsilon) = \theta_{\text{crit}}(s) - \varepsilon \frac{\eta k_w \theta_{\text{crit}}(s)}{d_x + k_w \theta_{\text{crit}}(s)}\big(x - x_{\text{req}}\big) + O(\varepsilon^2),
+    \label{eq:fenichel_separatrix}
+    \end{equation}
+    such that the open interior of $\mathcal{K}_v(s)$ (the basin of attraction of the DKS attractor) lies in $\theta > \theta_{\text{sep}}(x; s, \varepsilon)$, whereas trajectories initialized directly on $W^s(P_{\text{saddle}})$ converge asymptotically to $\theta_{\text{crit}}(s) > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statements (1) and (2) follow directly by factoring $\dot{\theta} = \varepsilon \theta \eta k_w [x^*(\theta) - x_{\text{req}}]$ on $\mathcal{M}_0$ and noting that the discriminant of Eq.~\eqref{eq:quadratic_theta} vanishes precisely when $x^*(\theta_{\max}) = x_{\text{req}}$, i.e., $s = s_{\text{crit}}$. For Statement (3), let $g(\theta) \coloneqq \theta [x^*(\theta) - x_{\text{req}}]$. At any positive root $\theta^*$ where $x^*(\theta^*) = x_{\text{req}}$, $g'(\theta^*) = \theta^* \frac{dx^*}{d\theta}(\theta^*)$. Since $x^*(\theta)$ is strictly increasing on $(0, \theta_{\max})$ and strictly decreasing on $(\theta_{\max}, \infty)$, $\theta_{\text{crit}}(s) < \theta_{\max}$ satisfies $g'(\theta_{\text{crit}}(s)) > 0$ (unstable repeller), whereas $\theta_{\text{DKS}}(s) > \theta_{\max}$ satisfies $g'(\theta_{\text{DKS}}(s)) < 0$ (asymptotically stable DKS attractor). For global 2D collapse when $\mu_v(s) < 1$, rewrite Eq.~\eqref{eq:toy_fast} as $\dot{x} = (d_x + k_w \theta)(x^*(\theta) - x)$. Whenever $x > x^*_{\max}(s)$, unimodality implies $\dot{x} \le (d_x + k_w \theta)(x^*_{\max}(s) - x) \le -d_x(x - x^*_{\max}(s))$, so by Gr\"onwall's inequality $x(t) \le x^*_{\max}(s) + \max(0, x(0) - x^*_{\max}(s))e^{-d_x t}$ for all $t \ge 0$. Setting $\delta \coloneqq \frac{1}{2}(x_{\text{req}} - x^*_{\max}(s)) > 0$, there exists finite $T_\delta \ge 0$ after which $x(t) \le x_{\text{req}} - \delta$ for all $t \ge T_\delta$, forcing $\dot{\theta} \le -\varepsilon \eta k_w \delta\,\theta$ and hence exponential decay $\theta(t) \to 0$ for every $\varepsilon > 0$.
+
+For Statement (4), evaluate the full 2D Jacobian at $P_{\text{saddle}} = (x_{\text{req}}, \theta_{\text{crit}}(s))$:
+\begin{equation}
+J(P_{\text{saddle}}) = \begin{pmatrix} -(d_x + k_w \theta_{\text{crit}}) & \left.\frac{\partial f}{\partial \theta}\right|_{P_{\text{saddle}}} \\ \varepsilon \eta k_w \theta_{\text{crit}} & 0 \end{pmatrix}, \quad \text{where } \left.\frac{\partial f}{\partial \theta}\right|_{P_{\text{saddle}}} = \big(d_x + k_w \theta_{\text{crit}}\big)\left.\frac{dx^*}{d\theta}\right|_{\theta_{\text{crit}}} > 0.
+\label{eq:jacobian_saddle}
+\end{equation}
+Since $\det J(P_{\text{saddle}}) = -\varepsilon \eta k_w \theta_{\text{crit}} (d_x + k_w \theta_{\text{crit}})\left.\frac{dx^*}{d\theta}\right|_{\theta_{\text{crit}}} < 0$ for all $\varepsilon > 0$, $P_{\text{saddle}}$ is a hyperbolic saddle with eigenvalues $\lambda_- = -(d_x + k_w \theta_{\text{crit}}) + O(\varepsilon) < 0$ and $\lambda_+ = \varepsilon \frac{\eta k_w \theta_{\text{crit}}}{d_x + k_w \theta_{\text{crit}}}\left.\frac{\partial f}{\partial \theta}\right|_{P_{\text{saddle}}} + O(\varepsilon^2) > 0$. By the Stable Manifold Theorem, $P_{\text{saddle}}$ possesses a unique 1D stable manifold $W^s(P_{\text{saddle}})$ tangent to the fast-fiber eigenvector $v_- = \big[1, \, \varepsilon \eta k_w \theta_{\text{crit}} / \lambda_-\big]^\top$, whose slope at $P_{\text{saddle}}$ is $-\varepsilon \frac{\eta k_w \theta_{\text{crit}}}{d_x + k_w \theta_{\text{crit}}} + O(\varepsilon^2)$. Across compact $x$-intervals away from $P_{\text{saddle}}$, Fenichel's persistence of the normally hyperbolic fast foliation yields $\theta_{\text{sep}}(x) = \theta_{\text{crit}} + \varepsilon \theta_1(x) + O(\varepsilon^2)$, and substituting into the trajectory slope $\frac{d\theta}{dx} = \frac{\varepsilon\eta k_w\theta(x - x_{\text{req}})}{(d_x + k_w\theta)(x^*(\theta) - x)}$ cancels $(x - x_{\text{req}})$ identically at $\theta = \theta_{\text{crit}}$ (since $x^*(\theta_{\text{crit}}) = x_{\text{req}}$), giving $\theta_1'(x) = -\frac{\eta k_w \theta_{\text{crit}}}{d_x + k_w \theta_{\text{crit}}}$ and hence Eq.~\eqref{eq:fenichel_separatrix}.
+\end{proof}
+
+Proposition~\ref{prop:toy_viability} demonstrates that the \textbf{organizational threshold} between automation and basic autonomy is set by whether $\mathcal{W}_{\text{int}}$ forms a closed constraint cycle capable of sustaining a positive DKS equilibrium in at least one admissible environment ($\exists s > 0 \text{ s.t. } \mathcal{K}_v(s) \neq \emptyset$). Actualized viability is then a \textbf{relational property of the organism--environment pair} $(O, \mathcal{E})$ quantified by the graded viability margin $\mu_v(s) = s/s_{\text{crit}}$.
+
+\begin{remark}[Boundary-Rupture Extension: $d_x(\theta) = d_0 + d_B/\theta$]
+\label{rem:boundary_rupture}
+To incorporate the divergent membrane-rupture limit of Definition~\ref{def:constraints_and_core}(3) explicitly into the reduced slow--fast model without inflating state dimension, replace constant leakage $d_x$ in Eq.~\eqref{eq:toy_fast} with $d_x(\theta) = d_0 + d_B/\theta$ ($d_0, d_B > 0$), so $\lim_{\theta \to 0^+} d_x(\theta) = +\infty$. The quasi-steady fast manifold~\eqref{eq:slow_manifold} becomes
+\begin{equation}
+x^*_{\text{rupt}}(\theta) = \frac{s \theta^2}{(K_M + \theta)(k_w \theta^2 + d_0 \theta + d_B)},
+\label{eq:x_star_rupt}
+\end{equation}
+which remains bounded above by $s/(k_w K_M)$ and vanishes at both extremes ($O(\theta^2)$ accelerated washout as $\theta \to 0^+$ and $O(\theta^{-1})$ as $\theta \to \infty$). Its logarithmic derivative has numerator $-k_w\theta^3 + (d_B + d_0 K_M)\theta + 2 d_B K_M$, which by Descartes' rule of signs possesses a unique positive root $\theta_{\max}^{\text{rupt}} > 0$, proving strict unimodality on $(0,\infty)$. Whenever $s \le x_{\text{req}} k_w K_M$, $x^*_{\text{rupt}}(\theta) < x_{\text{req}}$ forces global subcritical collapse, whereas for sufficiently high substrate availability ($x^*_{\text{rupt}}(\theta_0) > x_{\text{req}}$ at some $\theta_0 > 0$), continuity yields a bistable pair of positive roots $0 < \theta_1 < \theta_0 < \theta_2$, preserving both the saddle-node viability threshold and double-well landscape geometry.
+\end{remark}
+
+\begin{corollary}[Thermodynamic Power Balance and Effective Viability Potential Landscape]
+\label{cor:energetic_landscape}
+Endow the slow--fast system~\eqref{eq:toy_fast}--\eqref{eq:toy_slow} with precursor chemical potential $\mu_x > 0$ and constraint synthesis free-energy cost $\alpha_\theta > 0$ (matching the synthesis cost weights $\alpha_j$ in Section~\ref{sec:autonomy_index}). Define structural free energy $G_\theta(t) \coloneqq \alpha_\theta \theta(t)$, internal fabrication power $P_{\text{int}}(x,\theta) \coloneqq \alpha_\theta \eta k_w \theta x$, decay power $P_{\text{decay}}(\theta) \coloneqq \alpha_\theta \gamma \theta$, external maintenance power $P_{\text{ext}}(t) \coloneqq \alpha_\theta \mathcal{R}_{\text{ext}}(t)$, and total metabolic work-channel power $P_{\text{met}}(x,\theta) \coloneqq \mu_x k_w \theta x$. Then:
+\begin{enumerate}
+    \item \textbf{Phenomenological Free-Energy Power Balance:} Eq.~\eqref{eq:toy_slow} obeys the coarse-grained balance
+    \begin{equation}
+    \dot{G}_\theta = \varepsilon\Big(P_{\text{int}}(x,\theta) - P_{\text{decay}}(\theta) + P_{\text{ext}}(t)\Big),
+    \qquad P_{\text{int}} = \eta_{\text{th}} P_{\text{met}},
+    \qquad \eta_{\text{th}} \coloneqq \frac{\alpha_\theta \eta}{\mu_x} \in [0, 1),
+    \label{eq:power_balance}
+    \end{equation}
+    where $\eta_{\text{th}} < 1$ enforces Second Law admissibility on physically realizable tuples $(\eta, \alpha_\theta, \mu_x)$, yielding strictly positive irreversible work dissipation $T\dot{\Sigma}_{\text{work}} = (1 - \eta_{\text{th}})P_{\text{met}} > 0$ whenever $x, \theta > 0$. In automated devices ($\eta_{\text{th}} = 0$), $P_{\text{int}} \equiv 0$, so $100\%$ of internal energy throughput dissipates without rebuilding hardware and sustaining $G_\theta > 0$ requires continuous exogenous power $P_{\text{ext}} = P_{\text{decay}} > 0$. In basic autonomous protocells ($\eta_{\text{th}} > 0$, $P_{\text{ext}} = 0$), maintaining $G_\theta^* = \alpha_\theta \theta_{\text{DKS}}(s) > 0$ for $\mu_v(s) > 1$ enforces a strictly positive minimum metabolic dissipation floor $P_{\text{met}}^* = \frac{\mu_x \gamma}{\eta}\theta_{\text{DKS}}(s) > 0$.
+    \item \textbf{Effective Viability Potential on $\mathcal{M}_0$:} While the full 2D system~\eqref{eq:toy_fast}--\eqref{eq:toy_slow} is non-gradient ($\partial f/\partial \theta \neq \partial g_\theta/\partial x$), the 1D reduced flow~\eqref{eq:reduced_slow} on $\mathcal{M}_0$ admits an exact gradient Lyapunov representation $\dot{\theta} = -\varepsilon V'_{\text{eff}}(\theta)$:
+    \begin{itemize}
+        \item \emph{Automated device ($\eta = 0$):} $V_{\text{auto}}(\theta) = \frac{1}{2}\gamma\theta^2 - \mathcal{R}_{\text{ext}}\theta$ is \textbf{globally strictly convex} ($V''_{\text{auto}}(\theta) = \gamma > 0$) with a unique quadratic well at $\theta^* = \mathcal{R}_{\text{ext}}/\gamma$, collapsing to $\theta^* = 0$ once external maintenance ceases.
+        \item \emph{Autonomous protocell ($\mathcal{R}_{\text{ext}} = 0$, $\eta > 0$):}
+        \begin{equation}
+        V_{\text{bio}}(\theta; s) = \frac{1}{2}\gamma\theta^2 - \eta k_w s \int_0^\theta \frac{u^2}{(K_M + u)(d_x + k_w u)}\,du,
+        \label{eq:v_bio_potential}
+        \end{equation}
+        which integrates in elementary logarithmic form on $\mathbb{R}_{\ge 0}$ (Appendix~\ref{sec:appendix_vbio}). For $\mu_v(s) < 1$, $V'_{\text{bio}}(\theta; s) > 0$ on $(0, \infty)$, yielding a monotone single well collapsing to thermodynamic death ($\theta = 0$). For $\mu_v(s) > 1$, strict unimodality of $x^*(\theta)$ induces a \textbf{non-convex double-well landscape}: a death well at $\theta = 0$ ($V''_{\text{bio}}(0) = \gamma > 0$), a viability barrier at $\theta_{\text{crit}}(s)$ ($V''_{\text{bio}}(\theta_{\text{crit}}) < 0$), and a far-from-equilibrium living DKS well at $\theta_{\text{DKS}}(s)$ ($V''_{\text{bio}}(\theta_{\text{DKS}}) > 0$) with positive kinetic resilience depth
+        \[
+        \Delta V_{\text{life}}(s) \coloneqq V_{\text{bio}}(\theta_{\text{crit}}(s); s) - V_{\text{bio}}(\theta_{\text{DKS}}(s); s) > 0,
+        \]
+        vanishing continuously as $\mu_v(s) \to 1^+$ (Figure~\ref{fig:phase_bifurcation_landscape}).
+    \end{itemize}
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Scope of Double-Well Landscape Geometry]
+\label{rem:landscape_scope}
+Non-convex double-well potentials also occur in non-living bistable physicochemical systems (such as Schl\"ogl autocatalytic networks or electronic Schmitt triggers). Double-well geometry on a reduced manifold is therefore not by itself sufficient for biological autonomy; what renders $V_{\text{bio}}$ distinctively autonomous is that the slow coordinate $\theta$ represents a self-fabricated catalytic/boundary constraint powered exclusively by closed internal free-energy reinvestment ($\eta_{\text{th}} > 0$, $P_{\text{ext}} = 0$).
+\end{remark}
+
+\paragraph{Biological Parameter Mapping and Falsifiable Predictions:}
+To anchor Eqs.~\eqref{eq:toy_fast}--\eqref{eq:toy_slow} empirically, consider rapidly growing \textit{E. coli}: core central-carbon intermediate turnover operates at $\tau_{\text{micro}} \sim 1\text{--}3\,\text{s}$, whereas macromolecular enzyme and membrane biomass dilution and degradation scale with $\tau_{\text{macro}} \sim 10^3\,\text{s}$, giving a natural timescale separation $\varepsilon = \tau_{\text{micro}}/\tau_{\text{macro}} \sim 10^{-3}$. Crucially, whereas classical Monod chemostat growth with fixed yield exhibits a continuous \textit{transcritical} washout as dilution rises, coupling biomass constraint fabrication to saturable import and basal decay produces a discontinuous, hysteretic Allee-type \textit{saddle-node (fold)} collapse from $\theta_{\text{DKS}} \ge \theta_{\max} > 0$ directly to $\theta = 0$ at $\mu_v(s) = 1$. The slow--fast model yields three testable predictions: (i) synthetic liposome protocells or maintenance-coupled microbial chemostats driven past $s_{\text{crit}}$ will exhibit fold-type catastrophic washout and hysteresis rather than gradual proportional decline; (ii) stress-gated phenotypic rescue under crisis requires scaled exploration $\sigma_{\text{explore}}^2/\varepsilon$ above a critical threshold, whereas clamping the stress gate to a constant setpoint $x_{\text{req},0}$ suppresses rescue completely (Proposition~\ref{prop:ultrastable_rescue}); and (iii) multicellular explants deprived of exogenous uptake ($s_{\text{ext}} = 0 < s_{\text{crit}}$, such as Xenobots in saline) will collapse predictably once intracellular yolk reserves drop below $x_{\text{req}}$ unless external nutrient flux $s > s_{\text{crit}}$ is restored.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_phase_bifurcation_landscape.png}
+\caption{\textbf{Slow--fast phase topology, Fenichel separatrix, bifurcation, and energetic landscape demarcation ($K_M=d_x=k_w=\gamma=1.0$, $\eta=2.0$, $s=3.0$, $\varepsilon=0.08$).} \textbf{(A)} Full 2D phase portrait showing the attracting critical manifold $\mathcal{M}_0: x^*(\theta)$, derived setpoint $x_{\text{req}}$, exact numerical stable manifold $W^s(P_{\text{saddle}})$ (solid crimson), and first-order Fenichel separatrix Eq.~\eqref{eq:fenichel_separatrix} (dashed navy), together with representative trajectories and a zoomed inset around $P_{\text{saddle}}$. \textbf{(B)} Saddle-node organizational bifurcation at $\mu_v = 1$ separating subcritical global collapse ($\mathcal{K}_v = \emptyset$) from supercritical coexistence ($\mathcal{K}_v \neq \emptyset$). \textbf{(C)} Exact effective Lyapunov potential $V_{\text{eff}}(\theta)$ on $\mathcal{M}_0$: globally convex quadratic wells for automated devices contrast against the non-convex double-well $V_{\text{bio}}(\theta; s)$ for $\mu_v > 1$ with kinetic resilience depth $\Delta V_{\text{life}}(s) > 0$. \textbf{(D)} Thermodynamic power balance ($\alpha_\theta = 1.0$, $\mu_x = 4.0$, $\eta_{\text{th}} = 0.5 < 1$), highlighting the self-sustaining surplus window $P_{\text{int}} > P_{\text{decay}}$ and strictly positive DKS metabolic dissipation floor $P_{\text{met}}^* > 0$.}
+\label{fig:phase_bifurcation_landscape}
+\end{figure}
+
+% ============================================================================
+% SECTION 3: THE MICRO-TIMESCALE
+% ============================================================================
+\section{The Micro-Timescale (\texorpdfstring{$\tau_{\text{micro}}$}{tau\_micro}): Computational Irreducibility, Semiotic Closure, and Self-Modeling}
+\label{sec:micro}
+
+\subsection{Timescale Separation and Quasi-Stationary State Spaces}
+
+Having established the slow--fast foundation of basic constitutive autonomy, we now analyze how an \textbf{extended autonomous agent} (Definition~\ref{def:two_tier_autonomy}(2)) executes regulatory actions $u(t) \in U(x, \Theta)$ at the physiological micro-timescale $\tau_{\text{micro}}$. Following the timescale separation principle of constraint closure \citep{montevil2015biological}, over any short behavioral window $\Delta t \sim \tau_{\text{micro}} \ll \tau_{\text{macro}}$, the slow constraint vector $\Theta(t) \approx \Theta_0 \notin \mathcal{D}_{\text{death}}$ is quasi-stationary ($\varepsilon \to 0$), and the dimensionality of the fast state space is locally invariant:
+\begin{equation}
+\left. \frac{d}{dt}\dim\big(\mathcal{X}(t)\big) \right|_{\Delta t \sim \tau_{\text{micro}}} = 0.
+\label{eq:micro_invariance}
+\end{equation}
+While timescale separation exhibits partial overlap in intermediate mesoscale processes such as synaptic plasticity or adaptive immune recombination, Eq.~\eqref{eq:micro_invariance} holds to a high degree of approximation for core metabolic and sensorimotor loops.
+
+\subsection{Computational Irreducibility and Idealized Undecidability at \texorpdfstring{$\tau_{\text{micro}}$}{tau\_micro}}
+
+A recurring proposal in complex-systems theory holds that algorithmic unpredictability or computational irreducibility separates living agency from deterministic machines. In an earlier formal model, \citet{azadi2025computational} proved that when an agent's transition rules are self-referentially modulated by its own internal state, its dynamics support universal computation, rendering asymptotic fate prediction formally undecidable. Here we situate that result precisely within our biophysical framework: computational irreducibility does \textit{not} by itself demarcate life from silicon automation (since Turing-complete software is likewise irreducible), yet it characterizes the first tier of our three-layer epistemic hierarchy at fixed $\Theta_0$ before thermodynamic valuation (Section~\ref{sec:semiotic}) and state-space expansion (Section~\ref{sec:oee}) enter.
+
+Specifically, two boundary conditions must separate formal mathematics from physical biology:
+\begin{enumerate}
+    \item \textbf{Idealized Infinite-Horizon Undecidability versus Finite-Horizon Simulation:} Just as a physical digital computer has a finite memory array and is strictly a finite-state automaton, a biological cell contains finitely many molecules subject to thermal noise. Strict Turing undecidability ($N \to \infty$) belongs to the \textit{idealized unbounded mathematical model} $\Phi_{\tau_{\text{micro}}}$ of the self-referential network, whereas finite physical horizons ($N < \infty$) remain algorithmically decidable in $O(N)$ simulation steps.
+    \item \textbf{Conditional Working Hypothesis, Not Standalone Demarcation:} Because LLM agents with external memory or universal cellular automata also exhibit irreducible trajectories at $\tau_{\text{micro}}$, the demarcation between autonomy and automation rests on whether those trajectories are coupled to internal constraint fabrication ($\mathcal{W}_{\text{int}}$), not on undecidability alone.
+\end{enumerate}
+
+\begin{proposition}[Finite-Horizon Decidability and Idealized Infinite-Horizon Undecidability]
+\label{prop:micro_irreducibility}
+Let $\Phi_{\tau_{\text{micro}}} : \mathcal{X} \to \mathcal{X}$ denote the discretized state-transition operator of an extended regulatory network over $\tau_{\text{micro}}$, let $\mathcal{K}_{\text{safe}}(\Theta_0) \subset \mathcal{X}$ denote a computable finite-horizon physiological safe set (defined by explicit decidable homeostatic bounds at fixed $\Theta_0$), and let $\mathcal{K}_{v,\mathcal{X}}(\Theta_0) \subset \mathcal{X}$ denote the asymptotic slice of the viability kernel. Assume the formal transition table of $\Phi_{\tau_{\text{micro}}}$ embeds an unbounded self-referential rule capable of universal computation \citep{azadi2025computational}.
+\begin{enumerate}
+    \item \textbf{Finite Horizon ($N < \infty$):} The finite-horizon safe-set decision problem---whether $\Phi_{\tau_{\text{micro}}}^n(x_0) \in \mathcal{K}_{\text{safe}}(\Theta_0)$ for all $1 \le n \le N$---is algorithmically \emph{decidable} by direct simulation in $O(N)$ evaluations.
+    \item \textbf{Idealized Unbounded Horizon ($N \to \infty$):} Under unbounded register capacity, the asymptotic viability decision problem---deciding whether an arbitrary initial state $x_0 \in \mathcal{K}_{v,\mathcal{X}}(\Theta_0)$ satisfies $\forall n \in \mathbb{N}, \, \Phi_{\tau_{\text{micro}}}^n(x_0) \in \mathcal{K}_{v,\mathcal{X}}(\Theta_0)$---is formally \emph{undecidable} by reduction from the Halting Problem.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), because $\Phi_{\tau_{\text{micro}}}$ is deterministic, $\mathcal{K}_{\text{safe}}(\Theta_0)$ is decidable by explicit membership bounds, and $N$ is finite, iterative evaluation of $x_{n+1} = \Phi_{\tau_{\text{micro}}}(x_n)$ followed by checking $x_n \in \mathcal{K}_{\text{safe}}(\Theta_0)$ halts in $O(N)$ steps, establishing decidability without circular recourse to $\mathcal{K}_v$.
+
+For (2), let $M$ be an arbitrary universal Turing machine operating on input string $w$. By the construction in \citet{azadi2025computational}, embed the instantaneous configuration of $(M, w)$ into a coordinate block of $x_0(M, w) \in \mathcal{K}_{v,\mathcal{X}}(\Theta_0)$, configuring boundary kinetics so that reaching $M$'s halting state $q_{\text{halt}}$ triggers a regulatory switch driving $x$ onto an unstable trajectory exiting $\partial \mathcal{K}_{v,\mathcal{X}}(\Theta_0)$. Consequently, $(M, w)$ fails to halt if and only if $\Phi_{\tau_{\text{micro}}}^n(x_0(M, w)) \in \mathcal{K}_{v,\mathcal{X}}(\Theta_0)$ for all $n \in \mathbb{N}$. Since deciding whether an arbitrary Turing machine fails to halt is undecidable \citep{turing1936computable}, asymptotic viability in the idealized unbounded model is undecidable.
+\end{proof}
+
+\begin{remark}[Finite-Horizon Computational Irreducibility as Working Hypothesis]
+\label{rem:wolfram_irreducibility}
+While Proposition~\ref{prop:micro_irreducibility}(1) guarantees $O(N)$ decidability, adopting Wolfram's \emph{computational irreducibility} working hypothesis \citep{wolfram2002new} implies that no general compressed analytic shortcut $\Psi(x_0, N)$ running in $o(N)$ steps predicts $\Phi_{\tau_{\text{micro}}}^N(x_0)$ across arbitrary universal initial configurations (analogous to Rule~110). Rather than asserting an unconditional sublinear complexity separation, we treat computational irreducibility as an empirical constraint on fast-timescale prediction within fixed $\mathcal{X}_{\mathcal{L}_0}$, orthogonal to the thermodynamic demarcation below.
+\end{remark}
+
+\subsection{Formal Computational Mechanics, Viability-Coupled Semiotic Closure, and Physical Self-Modeling}
+\label{sec:semiotic}
+
+How does an extended autonomous agent use regulatory constraints $\mathcal{C}_{\text{reg}} \subset \Theta$ to steer its fast state $x(t)$ away from $\partial \mathcal{K}_v$ under fluctuations $d(t)$? We synthesize Crutchfield's formal computational mechanics \citep{crutchfield1994calculi, crutchfield2012between} with Howard Pattee's \textit{semantic closure} \citep{pattee1982cell, pattee2001physics} and Kolchinsky and Wolpert's thermodynamic \textit{semantic information} \citep{kolchinsky2018semantic} to ground pragmatic valuation physically in $\Theta$.
+
+On the micro-timescale window $\tau_{\text{micro}}$ where $\Theta \approx \Theta_0$ is quasi-stationary, model the discretized sensory observation stream as a locally quasi-stationary stochastic process $\overleftrightarrow{Y} = \dots, Y_{-1}, Y_0, Y_1, \dots$, split into past histories $\overleftarrow{Y}_t = \dots, Y_{t-1}, Y_t$ and future trajectories $\overrightarrow{Y}_t = Y_{t+1}, Y_{t+2}, \dots$. Two past histories $\overleftarrow{y}$ and $\overleftarrow{y}'$ belong to the same \textit{causal state} $\sigma_i \in \mathcal{S}_{\epsilon}$ ($\overleftarrow{y} \sim_\epsilon \overleftarrow{y}'$) if and only if they yield identical conditional probability distributions over future sensory sequences:
+\begin{equation}
+\overleftarrow{y} \sim_\epsilon \overleftarrow{y}' \iff \mathbb{P}\big(\overrightarrow{Y}_t \;\big|\; \overleftarrow{Y}_t = \overleftarrow{y}\big) = \mathbb{P}\big(\overrightarrow{Y}_t \;\big|\; \overleftarrow{Y}_t = \overleftarrow{y}'\big).
+\label{eq:epsilon_equivalence}
+\end{equation}
+The minimal, optimal predictive representation of the environment is the $\epsilon$-machine over $\mathcal{S}_{\epsilon}$, whose informational complexity is quantified by the statistical complexity $C_\mu \coloneqq H[\mathcal{S}_\epsilon] = -\sum_i \mathbb{P}(\sigma_i) \log_2 \mathbb{P}(\sigma_i) \ge 0$ \citep{crutchfield2012between}.
+
+Crucially, predictive complexity $C_\mu$ and autonomous semantic value are orthogonal. In an automated AI system, the causal states $\sigma_i$ are instantiated in silicon memory $\Theta_{\text{silicon}}$ whose physical fabrication is completely decoupled from software actions ($\mathcal{W}_{\text{int}} \equiv \mathbf{0}$). Thus, an in-silico predictor can exhibit arbitrarily large statistical complexity $C_\mu \gg 1$---or even run a thermal-management routine slowing passive hardware wear---while performing zero internal work to rebuild its processor, leaving its viability kernel empty ($\mathcal{K}_v = \emptyset$).
+
+In an extended autonomous organism ($\mathcal{K}_v(\mathcal{E}) \neq \emptyset$ under $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$), by contrast, each causal state $\sigma_i \in \mathcal{S}_{\epsilon}$ is physically instantiated by quasi-stable conformational or epigenetic states of $\mathcal{C}_{\text{reg}} \subset \Theta$ selecting a policy $u(t) = \pi(\sigma_i) \in U(x, \Theta)$. Over a physiological evaluation horizon $T_v$ satisfying $\tau_{\text{micro}} < T_v \ll \tau_{\text{macro}}$, we define the \textbf{Endogenous Semiotic Valuation} $\mathcal{V}_{\text{endo}}(\sigma_i)$ by comparing the expected net constraint balance under policy $\pi(\sigma_i)$ against a counterfactual open-loop null intervention $\pi_{\text{null}}$ launched from the same initial distribution over $(x(t_0), \Theta(t_0))$ (scrambling the sensorimotor channel from $\sigma_i$, following \citealt{kolchinsky2018semantic}):
+\begin{equation}
+\begin{aligned}
+\mathcal{V}_{\text{endo}}(\sigma_i) \coloneqq{} &
+\mathbb{E}\bigg[\, \int_{t_0}^{t_0 + T_v} \sum_{j \in I_{\text{core}}} c_j \Big( \mathcal{W}_{\text{int}, j}\big(x(t), \Theta(t)\big) - \Gamma_j\big(\Theta(t)\big) \Big)\,dt \\[-2pt]
+&\qquad\qquad\bigg|\; \mathcal{S}_{\epsilon}(t_0) = \sigma_i,\; u = \pi(\sigma_i) \,\bigg] \\
+-\; &\mathbb{E}\bigg[\, \int_{t_0}^{t_0 + T_v} \sum_{j \in I_{\text{core}}} c_j \Big( \mathcal{W}_{\text{int}, j}\big(x(t), \Theta(t)\big) - \Gamma_j\big(\Theta(t)\big) \Big)\,dt \\[-2pt]
+&\qquad\qquad\bigg|\; \mathcal{S}_{\epsilon}(t_0) = \sigma_i,\; u = \pi_{\text{null}} \,\bigg],
+\end{aligned}
+\label{eq:semiotic_value_exact}
+\end{equation}
+where $c_j > 0$ are stoichiometric normalization constants with dimension $[\Theta_j]^{-1}$ (e.g., $c_j = 1/\Theta_{j,\text{DKS}}$), rendering $c_j\Delta\Theta_j$ and $\mathcal{V}_{\text{endo}}(\sigma_i)$ dimensionless. Because $\dot{\Theta}_j = \varepsilon (\mathcal{W}_{\text{int}, j}(x, \Theta) - \Gamma_j(\Theta))$ under $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$, the Fundamental Theorem of Calculus reduces Eq.~\eqref{eq:semiotic_value_exact} identically---without truncation error---to the counterfactual difference in net constraint change:
+\begin{equation}
+\mathcal{V}_{\text{endo}}(\sigma_i) = \frac{1}{\varepsilon} \sum_{j \in I_{\text{core}}} c_j \Big( \mathbb{E}\big[\Delta \Theta_j(T_v) \mid \sigma_i, \pi(\sigma_i)\big] - \mathbb{E}\big[\Delta \Theta_j(T_v) \mid \sigma_i, \pi_{\text{null}}\big] \Big).
+\label{eq:semiotic_value_simplified}
+\end{equation}
+(An $O(\varepsilon T_v^2)$ remainder arises only if one further cancels the quasi-constant basal decay $\Gamma_j(\Theta_0)$ to approximate $\mathcal{V}_{\text{endo}}(\sigma_i)$ purely via gross internal fabrication work $\int \mathcal{W}_{\text{int}, j}\,dt$.) Consequently, for any automated system where $\mathcal{W}_{\text{int}} \equiv \mathbf{0}$ and basal wear $\Gamma$ depends only on $\Theta$, $\mathcal{V}_{\text{endo}}(\sigma_i) = 0$ identically across all policies regardless of $C_\mu$, whereas in an extended autonomous organism, $\mathcal{V}_{\text{endo}}(\sigma_i) > 0$ directly measures how recognizing the sensory sign $\sigma_i$ drives metabolic work to rebuild the organism's own physical machinery.
+
+\paragraph{Worked Example ($\mathcal{V}_{\text{endo}}$ on the Section~\ref{sec:toy_model} Protocell):}
+Consider a protocell resting near $\theta_0 \in (\theta_{\text{crit}}, \theta_{\text{DKS}}]$ whose regulatory sensor recognizes a nutrient-depletion signature $\sigma_1$ ($s_{\text{high}} \to s_{\text{low}}$) and executes adaptive motility $\pi(\sigma_1)$ restoring access to $s_{\text{high}} > s_{\text{low}}$, whereas $\pi_{\text{null}}$ leaves the protocell unsteered in $s_{\text{low}}$. Over horizon $T_v$ with quasi-steady fast state $x^*(\theta_0; s)$ on $\mathcal{M}_0$, Eq.~\eqref{eq:reduced_slow} yields $\Delta\theta(T_v)/\varepsilon = \eta k_w \theta_0 (x^*(\theta_0; s) - x_{\text{req}}) T_v + O(\varepsilon T_v^2)$, so the basal $\Gamma(\theta_0)$ terms cancel in Eq.~\eqref{eq:semiotic_value_simplified} to give
+\[
+\mathcal{V}_{\text{endo}}(\sigma_1) = c\,\eta k_w \theta_0 T_v \Big(x^*(\theta_0; s_{\text{high}}) - x^*(\theta_0; s_{\text{low}})\Big) + O(\varepsilon T_v^2) = \frac{c\,\eta k_w (s_{\text{high}} - s_{\text{low}})\theta_0^2 T_v}{(K_M + \theta_0)(d_x + k_w \theta_0)} + O(\varepsilon T_v^2) > 0,
+\]
+whereas an automated device with identical sensory tracking ($\eta = 0$) yields $\mathcal{V}_{\text{endo}}(\sigma_1) = 0$.
+
+\paragraph{Thermodynamic Grounding of Predictive Self-Modeling:}
+Building directly upon our earlier proof in \citet{azadi2026genesis}---where the Conant--Ashby Good Regulator Theorem \citep{conant1970every} and the Francis--Wonham Internal Model Principle \citep{francis1976internal} establish that multi-step predictive viability control requires representational time $\mathcal{T}_R$ and an action-coupled internal self-model $\mathcal{S}_A$---Eqs.~\eqref{eq:endogenous_kv} and \eqref{eq:semiotic_value_simplified} supply the thermodynamic boundary grounding intentionally abstracted in that prior work. In first-order automation, the controller model is designed externally and remains materially distinct from the plant. In extended biological autonomy, because the regulated viability boundary $\partial \mathcal{K}_v$ is itself generated by internal constraint fabrication ($\mathcal{W}_{\text{int}}$), the organism's $\epsilon$-machine $\mathcal{S}_\epsilon$ embodies $\mathcal{S}_A$ as a self-maintaining physical loop (a second-order cybernetic eigenbehavior in the sense of \citealt{vonfoerster2003understanding}), channeling metabolic work to regenerate the material constraints $\Theta$ that instantiate the predictor itself.
+
+% ============================================================================
+% SECTION 4: THE MACRO-TIMESCALE
+% ============================================================================
+\section{The Macro-Timescale (\texorpdfstring{$\tau_{\text{macro}}$}{tau\_macro}): Closure Synthesis, Ultrastable Rescue, and Open-Ended Evolution}
+\label{sec:macro}
+
+When we expand the window of analysis from $\tau_{\text{micro}}$ to $\tau_{\text{macro}}$ ($\varepsilon t \sim O(1)$), the slow evolution of $\Theta(t)$ governs persistence, structural reorganization, and evolutionary innovation. We first unify the five principal closure traditions of theoretical biology within Eq.~\eqref{eq:slow_fast_master}, then prove how stress-gated ultrastable dynamics rescue viability across shifting optima, and finally resolve how open-ended evolution expands functional descriptions into the adjacent possible.
+
+\subsection{Unifying the Five Closure Paradigms Within the Slow--Fast Formalism}
+\label{sec:closure_synthesis}
+
+To demonstrate that Eq.~\eqref{eq:slow_fast_master} provides a common mathematical backbone across theoretical biology, Table~\ref{tab:closure_comparison} and the five mappings below locate each major closure paradigm inside the coupled slow--fast architecture.
+
+\begin{table}[tbp]
+\centering
+\caption{Comparative Synthesis of the Five Major Closure Paradigms in Theoretical Biology.}
+\label{tab:closure_comparison}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.35cm} L{2.35cm} L{2.85cm} L{2.75cm} Y @{}}
+\toprule
+\textbf{Framework} & \textbf{Primary Proponents} & \textbf{Core Formalism} & \textbf{Thermodynamic Grounding} & \textbf{Key Distinction \& Scope} \\
+\midrule
+Closure to Efficient Causation & \citet{rosen1991life}, \citet{hofmeyr2021biochemically} & Category theory, relational $(M,R)$ and $(F,A)$ systems. & Abstracted in $(M,R)$; biochemically grounded in $(F,A)$. & Every efficient cause (catalyst) is produced inside the network; simulable in untyped $\lambda$-calculus \citep{mossio2009computable}. \\
+\addlinespace[4pt]
+Organizational Closure (Autopoiesis) & \citet{maturana1980autopoiesis}, \citet{varela1979principles} & Network of component-producing processes plus boundary $\mathcal{B}$. & Implicit in early works; explicit in thermodynamic extensions \citep{ruiz2004basic}. & Requires self-assembly of a spatial boundary $\mathcal{B}$ that individuates the network from its medium. \\
+\addlinespace[4pt]
+Work--Constraint Cycle & \citet{kauffman2000investigations, kauffman2019world} & Non-equilibrium statistical mechanics; coupled work--constraint loops. & Explicit: work is the constrained release of free energy. & Explains how physical work synthesizes the boundary conditions $\Theta$ that channel work. \\
+\addlinespace[4pt]
+Closure of Constraints & \citet{montevil2015biological}, \citet{moreno2015biological} & Timescale separation between rapid processes $P_i$ and slow constraints $C_j$. & Explicit: dissipative open systems far from equilibrium. & Operationalizes $\varepsilon \ll 1$: constraints $C_j$ are conserved at $\tau_{\text{micro}}$ but regenerated at $\tau_{\text{macro}}$. \\
+\addlinespace[4pt]
+Semantic / Semiotic Closure & \citet{pattee1982cell, pattee2001physics}, \citet{lopez2025closing} & Dual coupling of rate-independent symbols $\mathcal{M}$ and catalysis $\mathcal{C}_{\text{core}}$. & Bridges kinetics with syntactic memory and multiscale causality. & Explains how heritable memory templates and metabolic catalysts mutually fabricate one another. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{1. Rosen's Closure to Efficient Causation and Hofmeyr's $(F,A)$-Systems:}
+\citet{rosen1991life} proposed that an organism is ``closed to efficient causation'' via his relational $(M,R)$ system. A metabolic map $f \in \text{Hom}(A,B)$ converts substrates $A$ into products $B$, and a repair map $\Phi \in \text{Hom}(B, \text{Hom}(A,B))$ resynthesizes $f$. To close the loop of efficient causes without infinite regress, Rosen introduced the evaluation map $\hat{e}_b : \text{Hom}(B, \text{Hom}(A,B)) \to \text{Hom}(A,B)$ defined for a fixed metabolic product $b \in B$ by $\hat{e}_b(\Phi) = \Phi(b) = f$. Provided $\hat{e}_b$ is invertible on the relevant subset of repair maps, its inverse $\beta_b \coloneqq \hat{e}_b^{-1} : \text{Hom}(A,B) \to \text{Hom}(B, \text{Hom}(A,B))$ allows the internal product $b$ to act as the efficient cause of replication $\beta_b(f) = \Phi$:
+\begin{equation}
+A \xrightarrow{\quad f \quad} B \xrightarrow{\quad \Phi \quad} \text{Hom}(A,B) \xrightarrow{\quad \beta_b \coloneqq \hat{e}_b^{-1} \quad} \text{Hom}\big(B, \text{Hom}(A,B)\big).
+\label{eq:rosen_mr_exact}
+\end{equation}
+While Rosen argued that the impredicative cycle in Eq.~\eqref{eq:rosen_mr_exact} precludes algorithmic simulation, \citet{mossio2009computable} showed using \textbf{untyped $\lambda$-calculus} (via fixed-point combinators) that $(M,R)$ organizational diagrams \textit{can} be expressed as computable recursive functions. This clarifies why purely relational closure must be joined to thermodynamics: syntactic recursion in software does not physically fabricate computer hardware. \citet{hofmeyr2021biochemically} grounded Rosen's abstract mappings biochemically in $(F,A)$ (Fabrication--Assembly) systems: covalent fabrication ($F$: metabolism and ribosome-catalyzed polypeptide synthesis) produces unfolded intermediates, while supramolecular self-assembly and folding ($A$, corresponding to $\Phi$) generate functional catalysts, sustained in turn by membrane transport and ion-homeostasis machinery (corresponding to $\beta$) maintaining the intracellular milieu required for folding.
+
+\paragraph{2. Maturana and Varela's Autopoiesis and Spatial Individuation:}
+\citet{maturana1980autopoiesis} and \citet{varela1979principles} emphasized that molecular regeneration must be coupled to the self-assembly of a topological boundary $\mathcal{B} \subset \Theta_{\text{core}}$ (e.g., a lipid vesicle). In our slow--fast system (Definition~\ref{def:constraints_and_core}(3) and Eqs.~\eqref{eq:toy_fast}--\eqref{eq:toy_slow}), $\mathcal{B}$ plays an explicit mathematical role: it bounds the passive diffusive leakage rate $d_x(\mathcal{B})$ so internal intermediate concentrations $x(t)$ can exceed the threshold $x_{\text{req}}$ required to sustain $\mathcal{K}_v \neq \emptyset$.
+
+\paragraph{3. Kauffman's Work--Constraint Cycle:}
+\citet{kauffman1993origins, kauffman2000investigations} grounded autonomy in non-equilibrium statistical mechanics by observing that catalytic closure emerges when thermodynamic work---the constrained release of free energy into a few degrees of freedom---synthesizes the very macromolecular constraints $\Theta$ that channel free energy into work ($\mathcal{W}_{\text{int}}(x, \Theta)$).
+
+\paragraph{4. Mossio and Mont\'{e}vil's Closure of Constraints:}
+\citet{montevil2015biological} operationalized the timescale separation $\varepsilon \ll 1$ in Eq.~\eqref{eq:slow_fast_master}: a constraint $C_j$ (abundance $\Theta_j$) acts on a fast thermodynamic process $P_i$ at timescale $\tau_{\text{micro}}$ without being consumed ($\left.\dot{\Theta}_j\right\vert_{\tau_{\text{micro}}} \approx 0$). Over $\tau_{\text{macro}}$, the core constraint set $\mathcal{C}_{\text{core}} = \{C_j : j \in I_{\text{core}}\}$ achieves closure because for every degrading $C_j$, there exists a process $P_k$ constrained by some $C_l \in \mathcal{C}_{\text{core}}$ that resynthesizes $C_j$:
+\begin{equation}
+\forall C_j \in \mathcal{C}_{\text{core}}, \quad \exists C_l \in \mathcal{C}_{\text{core}}, \; \exists P_k \quad \text{such that} \quad \Big( x \xrightarrow[C_l]{P_k} C_j \Big) \quad \text{with} \quad \frac{\tau(P_k)}{\tau(C_l)} \sim \varepsilon \ll 1.
+\label{eq:constraint_closure_exact}
+\end{equation}
+
+\paragraph{5. Pattee's Semantic Closure and Multiscale Extensions:}
+\citet{pattee1982cell, pattee2001physics} and \citet{lopez2025closing} bridged metabolic closure with open-ended evolutionary capacity through \textit{semantic closure}. Extending Hofmeyr's $(F,A)$-systems into time-parameterized multiscale networks, \citet{lopez2025closing} showed how rate-independent informational templates $\mathcal{M} \subset \Theta$ (nucleic acid sequences) and rate-dependent catalytic machinery $\mathcal{C}_{\text{core}} \subset \Theta$ mutually construct and update one another across timescales.
+
+\subsection{Homeochaos, Criticality, and Stress-Gated Ultrastable Rescue}
+\label{sec:ultrastable_rescue}
+
+In engineered automation, controllers are generally designed for strong asymptotic stability ($\Lambda_{\max} < 0$) around fixed operating points. In biological systems, by contrast, theoretical and experimental studies indicate that intracellular catalytic networks and gene-regulatory dynamics often utilize weakly chaotic or near-critical fluctuations---termed \textit{homeochaos} in symbiotic population networks by \citet{kaneko1992homeochaos} and extended to intracellular catalytic networks and stem-cell pluripotency dynamics by \citet{furusawa2003zipf}, \citet{kaneko2006life}, and \citet{furusawa2012dynamical}.
+
+Two important qualifications apply. First, as reviewed by \citet{mora2011biological}, empirical evidence for universal criticality across biological scales remains a subject of active debate. Second, operating near criticality ($\Lambda_{\max} \approx 0$) is not unique to living systems, since engineered \textbf{Reservoir Computing} deliberately tunes recurrent networks to the edge of chaos to optimize information processing \citep{jaeger2004harnessing}.
+
+What renders internal fluctuations (whether thermal stochasticity or deterministic chaos) functionally adaptive in an autonomous organism is their coupling to \textbf{Ashby's Ultrastability} \citep{ashby1952design, di2005autopoiesis} and the preservation of $\mathcal{K}_v$ in the slow--fast system. We now formulate this mechanism analytically and verify it numerically by extending our Section~\ref{sec:toy_model} protocell model (Eqs.~\eqref{eq:toy_fast}--\eqref{eq:toy_slow}).
+
+Suppose that the stoichiometric synthesis efficiency $\eta(z)$ of the catalytic constraint depends on an internal conformational or epigenetic configuration parameter $z \in [-1, 1]$ with stress-sensitivity curvature $\kappa > 0$:
+\begin{equation}
+\eta(z) = \frac{\eta_0}{1 + \kappa z^2}, \qquad \eta_0 > 0, \; \kappa > 0.
+\label{eq:eta_z}
+\end{equation}
+By Proposition~\ref{prop:toy_viability}(1)--(2), both the required homeostatic precursor concentration $x_{\text{req}}(z)$ (at which $\dot{\theta} = 0$) and the critical environmental bifurcation threshold $s_{\text{crit}}(z)$ become explicit functions of $z$:
+\begin{equation}
+x_{\text{req}}(z) = \frac{\gamma}{\eta(z) k_w} = x_{\text{req},0}\big(1 + \kappa z^2\big), \qquad s_{\text{crit}}(z) = s_{\min}\big(1 + \kappa z^2\big),
+\label{eq:xreq_scrit_z}
+\end{equation}
+where $x_{\text{req},0} \coloneqq \frac{\gamma}{\eta_0 k_w}$ and $s_{\min} \coloneqq x_{\text{req},0}(\sqrt{d_x} + \sqrt{k_w K_M})^2$ correspond to the optimal configuration $z^* = 0$.
+
+Initially, the protocell resides in a suboptimal configuration $z_0 \neq 0$ inside a rich environment $s_{\text{high}} > s_{\text{crit}}(z_0)$, resting at its stable DKS equilibrium $\theta_0 = \theta_{\text{DKS}}(s_{\text{high}}, z_0)$. At $t = 0$, an environmental crisis drops the substrate level to $s_{\text{crisis}}$ satisfying:
+\begin{equation}
+s_{\min} < s_{\text{crisis}} < s_{\text{crit}}(z_0).
+\label{eq:crisis_window}
+\end{equation}
+If $z(t) \equiv z_0$ remains fixed, Proposition~\ref{prop:toy_viability}(3) dictates that $\mathcal{K}_v(s_{\text{crisis}}, z_0) = \emptyset$: $x(t)$ falls below $x_{\text{req}}(z_0)$, $\dot{\theta} < 0$ everywhere, and the cell decays to $\theta = 0$ (extinction).
+
+Now introduce an endogenous \textbf{stress-gated ultrastable exploration mechanism}: whenever the cell experiences net constraint degradation ($\dot{\theta} < 0$, which by Eq.~\eqref{eq:toy_slow} occurs if and only if $x(t) < x_{\text{req}}(z(t))$), metabolic deficit destabilizes the maintenance of $z$, triggering reflected Brownian exploration on $z \in [-1, 1]$:
+\begin{equation}
+dz(t) = \sigma_{\text{explore}} \cdot \max\Big(0, \, x_{\text{req}}\big(z(t)\big) - x(t)\Big) \, dW_t + dL_t^- - dL_t^+,
+\label{eq:ultrastable_z}
+\end{equation}
+where $W_t$ is a standard Wiener process, $\sigma_{\text{explore}} > 0$ is the exploration coefficient, and $L_t^\pm$ are the Skorokhod reflecting boundary local times at $z = \pm 1$.
+
+\begin{proposition}[Ultrastable Viability Rescue via Configuration-Gated Exploration]
+\label{prop:ultrastable_rescue}
+Consider the slow--fast system given by Eqs.~\eqref{eq:toy_fast}, \eqref{eq:toy_slow}, \eqref{eq:eta_z}, and \eqref{eq:ultrastable_z} with $\mathcal{R}_{\text{ext}} = 0$ following an environmental drop to $s_{\text{crisis}} \in (s_{\min}, s_{\text{crit}}(z_0))$ from initial state $\theta(0) = \theta_0 > \theta_{\max}$ and $z(0) = z_0$. For the analytical statements below, we analyze the leading-order reduced slow-manifold SDE obtained by setting $x(t) = x^*(\theta(t))$ as $\varepsilon \to 0$ (full 3D $(x, \theta, z)$ trajectories at finite $\varepsilon$ are verified numerically in Table~\ref{tab:ultrastable_sim}):
+\begin{enumerate}
+    \item \textbf{Viable Configuration Window:} For any configuration $z$ inside the interval
+    \begin{equation}
+    I_{\text{viable}}(s_{\text{crisis}}) \coloneqq \big(-z_{\text{viab}}, \, +z_{\text{viab}}\big), \qquad z_{\text{viab}} \coloneqq \sqrt{\frac{s_{\text{crisis}} - s_{\min}}{\kappa s_{\min}}},
+    \label{eq:I_viable}
+    \end{equation}
+    we have $s_{\text{crisis}} > s_{\text{crit}}(z)$, re-opening a non-empty viability kernel on $\mathcal{M}_0$ with interior $\{\theta > \theta_{\text{crit}}(s_{\text{crisis}}, z)\}$.
+    \item \textbf{Condition for Viability Capture and Locking:} On $\mathcal{M}_0$, non-strict surplus $x^*(\theta) \ge x_{\text{req}}(z)$ holds if and only if $|z| \le z_{\text{viab}}$ and $\theta \in [\theta_{\text{crit}}(s_{\text{crisis}}, z), \, \theta_{\text{DKS}}(s_{\text{crisis}}, z)]$, while strict growth $\dot{\theta} > 0$ holds on the open region $I_{\text{viable}}(s_{\text{crisis}}) \times (\theta_{\text{crit}}(s_{\text{crisis}}, z), \, \theta_{\text{DKS}}(s_{\text{crisis}}, z))$. Consequently, if $z(t)$ enters $I_{\text{viable}}(s_{\text{crisis}})$ at a hitting time $\tau_{\text{hit}}$ while satisfying $\theta_{\text{crit}}(s_{\text{crisis}}, z(\tau_{\text{hit}})) < \theta(\tau_{\text{hit}}) \le \theta_{\text{DKS}}(s_{\text{crisis}}, z(\tau_{\text{hit}}))$, then $\dot{\theta} \ge 0$ ($\dot{\theta} > 0$ for $\theta < \theta_{\text{DKS}}$) and the stress gate $\max(0, x_{\text{req}}(z) - x^*(\theta))$ vanishes identically across $[\theta_{\text{crit}}, \theta_{\text{DKS}}]$, immediately locking the system onto $\theta_{\text{DKS}}(s_{\text{crisis}}, z)$. (If instead $\theta(\tau_{\text{hit}}) > \theta_{\text{DKS}}(s_{\text{crisis}}, z(\tau_{\text{hit}}))$, then $x^*(\theta) < x_{\text{req}}(z)$ transiently leaves $\dot{\theta} < 0$ and exploration active while $\theta$ relaxes downward until entering the zero-stress locked set $\{ (z, \theta) : |z| \le z_{\text{viab}}, \, \theta_{\text{crit}}(z) \le \theta \le \theta_{\text{DKS}}(z) \}$. By contrast, a naive gate using the constant optimal threshold $\max(0, x_{\text{req},0} - x(t))$ shuts off exploration while $x_{\text{req},0} < x(t) < x_{\text{req}}(z)$, failing to rescue viability.)
+    \item \textbf{Asymptotic Rescue Probability in the Slow--Fast Limit:} In the singular perturbation regime $0 < \varepsilon \ll 1$, as the scaled exploration rate satisfies $\sigma_{\text{explore}}^2 / \varepsilon \to \infty$, the probability that $z(t)$ enters $I_{\text{viable}}(s_{\text{crisis}})$ while $\theta(t) > \theta_{\max} > \theta_{\text{crit}}$ and locks onto $\theta_{\text{DKS}}(s_{\text{crisis}}, z)$ approaches unity: $\mathbb{P}(\text{Rescue}) \to 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statements (1) and (2) follow directly on $\mathcal{M}_0$ from Proposition~\ref{prop:toy_viability}: for any fixed $z \in [-z_{\text{viab}}, +z_{\text{viab}}]$, $x^*(\theta) \ge x_{\text{req}}(z)$ holds precisely on $[\theta_{\text{crit}}(s_{\text{crisis}}, z), \, \theta_{\text{DKS}}(s_{\text{crisis}}, z)]$, where $\max(0, x_{\text{req}}(z) - x^*(\theta)) = 0$ and $dz(t) = 0$. When $\theta(\tau_{\text{hit}}) > \theta_{\text{DKS}}(s_{\text{crisis}}, z(\tau_{\text{hit}}))$, $x^*(\theta) < x_{\text{req}}(z)$ leaves the stress gate active and $\dot{\theta} < 0$ while approaching $\theta_{\text{DKS}}$ from above, after which entry into $[\theta_{\text{crit}}, \theta_{\text{DKS}}]$ inside $I_{\text{viable}}$ locks $dz = 0$ identically.
+
+To prove Statement (3), choose a conservative floor $\theta_{\text{floor}} \in (\theta_{\max}, \min(\theta_0, \theta_{\text{DKS}}(s_{\text{crisis}}, z_{\text{target}})))$ and target half-width $z_{\text{target}} \in (0, z_{\text{viab}})$. (If $\theta_0 > \theta_{\text{DKS}}(s_{\text{crisis}}, z_{\text{target}})$, $\theta(t)$ decays deterministically at rate $\ge \varepsilon\eta k_w \delta_0 > 0$ while above $\theta_{\text{DKS}}$, entering $[\theta_{\max}, \theta_{\text{DKS}}(s_{\text{crisis}}, z_{\text{target}})]$ before reaching $\theta_{\text{floor}}$.) From Eq.~\eqref{eq:toy_slow} with $x(t) \ge 0$, $\dot{\theta} \ge -\varepsilon \gamma \theta$, so $\theta(t) \ge \theta_0 e^{-\varepsilon \gamma t}$. Defining the deterministic safe grace time
+\[
+T_{\text{safe}}(\varepsilon) \coloneqq \frac{1}{\varepsilon \gamma} \ln\!\left(\frac{\theta_0}{\theta_{\text{floor}}}\right) > 0,
+\]
+every $t \in [0, T_{\text{safe}}(\varepsilon)]$ satisfies $\theta(t) \ge \theta_{\text{floor}} > \theta_{\max} > \theta_{\text{crit}}(s_{\text{crisis}}, z)$ for all $z \in I_{\text{viable}}(s_{\text{crisis}})$. Moreover, by unimodality of $x^*(\theta)$ above $\theta_{\max}$ and monotonicity of $x_{\text{req}}(z)$ in $|z|$, across the entire outer shell $\{|z| \ge z_{\text{target}},\, \theta \ge \theta_{\text{floor}}\}$ the stress gate maintains the strictly positive uniform diffusivity margin
+\[
+x_{\text{req}}(z) - x^*(\theta) \ge \delta_{\text{margin}} \coloneqq x_{\text{req}}(z_{\text{target}}) - x^*(\theta_{\text{floor}}) > 0.
+\]
+Let $\tau_{\text{hit}} \coloneqq \inf\{t \ge 0 : |z(t)| \le z_{\text{target}}\}$. Prior to $\tau_{\text{hit}}$ and up to $T_{\text{safe}}(\varepsilon)$, $|z(t)|$ evolves as a continuous local martingale with reflection at $1$, whose quadratic variation satisfies $\langle z \rangle_t \ge \sigma_{\text{explore}}^2 \delta_{\text{margin}}^2 t$ on $\{t \le \tau_{\text{hit}} \wedge T_{\text{safe}}(\varepsilon)\}$. By the Dambis--Dubins--Schwarz time-change theorem \citep{revuz1999continuous}, representing $|z(t)|$ prior to hitting $z_{\text{target}}$ via a standard Brownian motion $\tilde{B}$ reflected at $1$ started from $|z_0|$ with hitting time $\tilde{\tau} \coloneqq \inf\{s \ge 0 : \tilde{B}_s \le z_{\text{target}}\}$ (whose finite expectation is $\mathbb{E}[\tilde{\tau}] = (1 - z_{\text{target}})^2 - (1 - |z_0|)^2$), we have the event inclusion $\{\tau_{\text{hit}} > T_{\text{safe}}(\varepsilon)\} \subseteq \{\tilde{\tau} > \sigma_{\text{explore}}^2 \delta_{\text{margin}}^2 T_{\text{safe}}(\varepsilon)\}$. Applying Markov's inequality yields
+\[
+\mathbb{P}\big(\tau_{\text{hit}} > T_{\text{safe}}(\varepsilon)\big) \le \frac{\mathbb{E}[\tilde{\tau}]}{\sigma_{\text{explore}}^2 \delta_{\text{margin}}^2 T_{\text{safe}}(\varepsilon)} = \frac{C \gamma \varepsilon}{\sigma_{\text{explore}}^2 \ln(\theta_0/\theta_{\text{floor}})} \longrightarrow 0 \quad\text{as }\frac{\sigma_{\text{explore}}^2}{\varepsilon} \to \infty,
+\]
+with explicit finite constant $C \coloneqq \big[(1 - z_{\text{target}})^2 - (1 - |z_0|)^2\big]/\delta_{\text{margin}}^2$ independent of $\varepsilon$. Thus $\mathbb{P}(\tau_{\text{hit}} \le T_{\text{safe}}(\varepsilon)) \to 1$, ensuring $\theta(\tau_{\text{hit}}) \ge \theta_{\text{floor}} > \theta_{\max} > \theta_{\text{crit}}$ and guaranteeing capture into $\mathcal{K}_v(s_{\text{crisis}})$ and locking onto $\theta_{\text{DKS}}$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3_ultrastable_rescue.png}
+\caption{\textbf{Ultrastable viability rescue: phase-space topology, comparative trajectories, and universal scaling collapse.} \textbf{(A)} Crisis slow-manifold geometry ($s_{\text{crisis}} = 2.6$), with the viable growth region bounded to $[\theta_{\text{crit}}, \theta_{\text{DKS}}]$ at optimal configuration $z = 0$ while $x_{\text{req}}(z_0=0.85)$ lies above peak capacity ($\mathcal{K}_v = \emptyset$). \textbf{(B)} Representative trajectories ($\varepsilon = 0.018$, $\sigma_{\text{explore}} = 0.45$, $z_0 = 0.85$, $\theta_0 = 1.95$, \texttt{seed=42}) comparing configuration exploration $z(t)$ under the endogenous stress gate $x_{\text{req}}(z)$ (entering $I_{\text{viable}}$, undergoing brief downward relaxation while $\theta > \theta_{\text{DKS}}$, and locking at $z_{\text{final}} \approx 0.46$) against a naive constant optimal threshold $x_{\text{req},0}$ that shuts off exploration prematurely until collapse occurs. \textbf{(C)} Corresponding catalytic constraint stock $\theta(t)$ showing capture onto $\theta_{\text{DKS}}(z_{\text{final}}) = 1.71$ versus monotonic collapse under both the naive constant gate and zero exploration ($\sigma_{\text{explore}} = 0$). \textbf{(D)} Monte Carlo survival fraction ($N = 300$ realizations per point, $z_0 = 0.8$) versus $\sigma_{\text{explore}}^2 / \varepsilon$, confirming universal scaling collapse toward unity across $\varepsilon \in \{0.01, 0.02, 0.05\}$ versus $0\%$ survival for the constant gate $x_{\text{req},0}$.}
+\label{fig:ultrastable_rescue}
+\end{figure}
+
+Figure~\ref{fig:ultrastable_rescue} and Table~\ref{tab:ultrastable_sim} present direct numerical simulations of Eqs.~\eqref{eq:toy_fast}, \eqref{eq:toy_slow}, and \eqref{eq:ultrastable_z} integrated via the Euler--Maruyama method with $\Delta t = 0.01$ (verified for step-size convergence at $\Delta t = 0.005$). The simulations confirm all three predictions of Proposition~\ref{prop:ultrastable_rescue}: (i) under the configuration-dependent stress gate $\max(0, x_{\text{req}}(z) - x)$, survival probability scales monotonically with $\sigma_{\text{explore}}^2 / \varepsilon$, reaching $300/300$ pre-collapse capture (one-sided $95\%$ Wilson score lower bound $0.991 > 0.99$) and $299/300 = 0.997$ viable survival (rounded to $1.00$ in Table~\ref{tab:ultrastable_sim}; one-sided $95\%$ Wilson lower bound $0.985 > 0.98$) at $\sigma_{\text{explore}}^2 / \varepsilon = 9.0$ and collapsing onto a single universal curve across $\varepsilon \in \{0.01, 0.02, 0.05\}$; (ii) the fraction of surviving runs is strictly bounded by the fraction entering $I_{\text{viable}}$ prior to collapse (e.g., at $\varepsilon = 0.01, \sigma_{\text{explore}} = 0.10$, $76\%$ of trajectories enter $I_{\text{viable}}$ while $\theta > \theta_{\text{crit}}(0)$, and $40\%$ remain locked inside $\mathcal{K}_v(s_{\text{crisis}}, z)$ because in the remaining $36\%$, $\theta(t)$ had already decayed below the local $\theta_{\text{crit}}(s_{\text{crisis}}, z(\tau_{\text{hit}}))$ prior to entry); and (iii) replacing $x_{\text{req}}(z)$ with a constant threshold $x_{\text{req},0}$ yields $0\%$ pre-collapse capture and $0\%$ survival because exploration switches off prematurely while $\dot{\theta} < 0$. The reproducible simulation code is documented in Appendix~\ref{sec:appendix_mc}.
+
+\begin{table}[tbp]
+\centering
+\caption{Monte Carlo Numerical Verification of Ultrastable Viability Rescue (Proposition~\ref{prop:ultrastable_rescue}) across $N = 300$ realizations ($K_M = d_x = k_w = \gamma = \kappa = 1.0$, $\eta_0 = 2.0$, $z_0 = 0.8$, $s_{\text{high}} = 4.0 \to s_{\text{crisis}} = 2.6 \in (s_{\min}=2.0, \, s_{\text{crit}}(z_0)=3.28)$, viable half-width $z_{\text{viab}} = 0.548$, $T = 1200$, $\Delta t = 0.01$, \texttt{seed=3}). Pre-collapse entry into $I_{\text{viable}}$ requires $\theta > \theta_{\text{crit}}(0)$; survival requires $|z(T)| < z_{\text{viab}}$, $\theta(T) > \theta_{\text{crit}}(z(T))$, and $\theta(T) > 0.2\theta_0$. Standard errors reported as $\pm \sqrt{\hat{p}(1-\hat{p})/N}$; at $(\varepsilon,\sigma_{\text{explore}})=(0.01,0.30)$, $^\dagger$pre-collapse capture is $300/300$ (one-sided $95\%$ Wilson lower bound $0.991 > 0.99$) and $^\ddagger$viable survival is $299/300 = 0.997$ (one-sided $95\%$ Wilson lower bound $0.985 > 0.98$).}
+\label{tab:ultrastable_sim}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} Y c c c c c @{}}
+\toprule
+\textbf{Stress-Gate Architecture} &
+\mhead{Timescale}{$\varepsilon$} &
+\mhead{Exploration}{$\sigma_{\text{explore}}$} &
+\mhead{Scaling Ratio}{$\sigma_{\text{explore}}^2 / \varepsilon$} &
+\mhead{Pre-Collapse}{Hit $I_{\text{viable}}$} &
+\mhead{Viable Survival}{Fraction} \\
+\midrule
+Configuration-gated $x_{\text{req}}(z)$ & $0.01$ & $0.00$ & $0.00$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ \\
+Configuration-gated $x_{\text{req}}(z)$ & $0.01$ & $0.05$ & $0.25$ & $0.16 \pm 0.02$ & $0.04 \pm 0.01$ \\
+Configuration-gated $x_{\text{req}}(z)$ & $0.01$ & $0.10$ & $1.00$ & $0.76 \pm 0.02$ & $0.40 \pm 0.03$ \\
+Configuration-gated $x_{\text{req}}(z)$ & $0.01$ & $0.30$ & $9.00$ & $1.00$ ($>0.99^\dagger$) & $1.00$ ($>0.98^\ddagger$) \\
+Configuration-gated $x_{\text{req}}(z)$ & $0.05$ & $0.10$ & $0.20$ & $0.28 \pm 0.03$ & $0.02 \pm 0.01$ \\
+Configuration-gated $x_{\text{req}}(z)$ & $0.05$ & $0.30$ & $1.80$ & $0.97 \pm 0.01$ & $0.68 \pm 0.03$ \\
+\midrule
+Constant optimal gate $x_{\text{req},0}$ & $0.01$ & $0.30$ & $9.00$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ \\
+Constant optimal gate $x_{\text{req},0}$ & $0.01$ & $1.00$ & $100.0$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Language-Relative Non-Prestatability and Open-Ended Evolution (OEE)}
+\label{sec:oee}
+
+What happens over evolutionary timescales when environmental challenges cannot be resolved merely by tuning existing parameters $z$ within a fixed constraint set $\{C_1, \dots, C_m\}$? At this macro-evolutionary scale, populations of autonomous agents exhibit \textbf{Open-Ended Evolution (OEE)}---the continual generation of novel functional structures and ecological relations \citep{bedau1998classification, pattee2019evolve, kauffman2019world}.
+
+To formulate the link between autonomy and OEE accurately, we distinguish between the \textit{microphysical state space} (e.g., quantum-mechanical atomic coordinates) and a \textbf{coarse-grained functional description language} $\mathcal{L}_0$ listing a finite repertoire of catalytic constraints, metabolic variables, and functional axes $\mathcal{X}_{\mathcal{L}_0} \times \pmb{\Theta}_{\mathcal{L}_0}$.
+
+\begin{postulate}[Scale Separation and Unrepresented Physical Affordances Relative to $\mathcal{L}_0$ \citep{longo2012no, kauffman2019world}]
+\label{post:affordances}
+Whenever a system of autonomous agents is embedded in a high-dimensional physical medium whose microscopic degrees of freedom vastly exceed the finite set of functional variables specified in a macroscopic description language $\mathcal{L}_0$, every concrete macromolecular constraint $C_j$ (abundance $\Theta_j$) possesses causal properties (e.g., promiscuous side-reactions, mechanical elasticity, optical refraction, electrostatic surfaces) that are not represented as functional variables within $\mathcal{L}_0$.
+\end{postulate}
+
+\begin{thesis}[Language-Relative Non-Prestatability of Autonomous Evolution]
+\label{thesis:oee}
+Consider an evolving population of reproducing extended autonomous agents governed by Eq.~\eqref{eq:slow_fast_master} with constraint repertoire $\Theta = (\Theta_{\text{core}}, \mathcal{C}_{\text{reg}}, \mathcal{M})$ and self-assembled boundary $\mathcal{B} \subset \Theta_{\text{core}}$, subject to heritable variation in $\mathcal{M}$ and $\Theta$, environmental selection, and constraint closure. Conditional upon four physical and biological prerequisites:
+\begin{enumerate}
+    \item The existence of unrepresented physical affordances in the underlying material substrate (Postulate~\ref{post:affordances});
+    \item Kinetic accessibility of structural variants via mutation, promiscuous catalysis, or symbiogenesis;
+    \item Closure of a newly formed work--constraint cycle ($\mathcal{K}_v^{\text{new}}(\mathcal{E}) \neq \emptyset$) that kinetically stabilizes the new catalyst against decay; and
+    \item Heritable template replication ($\mathcal{M}$) and natural selection at the population level;
+\end{enumerate}
+the evolutionary dynamics will recruit novel constraints $C_{m+1} \notin \pmb{\Theta}_{\mathcal{L}_0}$, requiring an expansion of the macroscopic functional description language $\mathcal{L}_0 \to \mathcal{L}_1$ ($\dim(\pmb{\Theta}_{\mathcal{L}_1}) > \dim(\pmb{\Theta}_{\mathcal{L}_0})$) into the \emph{Adjacent Possible} \citep{kauffman2000investigations, longo2012no}. A concrete biological instance is the recruitment of vertebrate eye-lens crystallins from pre-existing cytoplasmic stress-response proteins and metabolic enzymes (such as $\alpha$-crystallins derived from small heat-shock chaperones and $\epsilon$/$\tau$-crystallins co-opted from lactate dehydrogenase and $\alpha$-enolase; \citealt{wistow1987recruitment}): refractive optical stability was an unrepresented physical affordance relative to metabolic catalysis ($\mathcal{L}_0$), yet once coupled to selection it opened a new anatomical functional axis ($\mathcal{L}_1$).
+\end{thesis}
+
+This completes our three-layer hierarchy of epistemic limitations across timescales: at the micro-timescale (Section~\ref{sec:micro}), fixed-language evolution within $\mathcal{X}_{\mathcal{L}_0}$ can be \textit{computationally irreducible} (Remark~\ref{rem:wolfram_irreducibility}), yet causal states acquire autonomous meaning only when coupled to physical self-fabrication ($\mathcal{V}_{\text{endo}} > 0$); at the macro-evolutionary timescale, a physical property is \textit{unrepresented in $\mathcal{L}_0$} when coarse-graining omits latent microscopic degrees of freedom, and an evolutionary lineage becomes \textit{non-prestatable relative to $\mathcal{L}_0$} when recruitment of those latent affordances alters the functional state space itself ($\mathcal{L}_0 \to \mathcal{L}_1$).
+
+\begin{remark}[Computational OEE in Artificial Life and Coarse-Graining]
+\label{rem:alife_oee}
+In Artificial Life (ALife), \citet{lopez2026rbn} and \citet{lopez2025closing} investigated open-endedness in random Boolean networks and time-parameterized $(F,A)$-systems via undecidability-adjacent dynamics and semantic closure. Thesis~\ref{thesis:oee} clarifies how formal ALife models relate to physical biology: if a computational simulation is coded directly at a single coarse-grained functional level $\mathcal{L}_0$ without an underlying high-dimensional microphysical substrate, it lacks the scale separation required by Postulate~\ref{post:affordances} to recruit unrepresented physical affordances. Conversely, if one constructed a hypothetical ultra-fine-grained (e.g., all-atom molecular) simulation of an evolving population, that simulation \textit{could} exhibit language-relative expansion $\mathcal{L}_0 \to \mathcal{L}_1$ with respect to a coarse-grained observer language $\mathcal{L}_0$; however, as shown in Section~\ref{sec:in_silico}, such a simulation would still remain a virtual \textit{simulation} rather than a physical \textit{realization} of autonomy because its virtual molecules perform zero physical work to fabricate the host computer hardware $\Theta_{\text{CPU}}$.
+\end{remark}
+
+% ============================================================================
+% SECTION 5: BORDERLINE CASES AND ARTIFICIAL INTELLIGENCE
+% ============================================================================
+\section{Discussion: Graded Autonomy, Borderline Cases, and the Limits of In-Silico Agency}
+\label{sec:discussion}
+
+\subsection{The Free-Energy-Weighted Autonomy Index and Analytical Auxotrophy Model}
+\label{sec:autonomy_index}
+
+While crossing the organizational threshold from $\mathcal{W}_{\text{int}} \equiv \mathbf{0}$ (automation) to $\mathcal{K}_v(\mathcal{E}) \neq \emptyset$ (basic autonomy) is a qualitative bifurcation (Proposition~\ref{prop:toy_viability}), living organisms in nature exhibit graded degrees of metabolic self-sufficiency. To quantify this consistently in physical units, let $\alpha_j > 0$ denote the standard Gibbs free-energy cost (in $\text{J/mol}$ or ATP-equivalents per unit of constraint) required to synthesize constraint $C_j$. Then $\alpha_j \mathcal{W}_{\text{int}, j}(x, \Theta)$ and $\alpha_j \mathcal{R}_{\text{ext}, j}$ both have exact dimensions of \textbf{thermodynamic power} ($\text{J}\cdot\text{s}^{-1}$, i.e., free-energy regeneration rate). Whenever $\sum_{j \in I_{\text{core}}} \alpha_j (\mathcal{W}_{\text{int}, j}(x, \Theta) + \mathcal{R}_{\text{ext}, j}) > 0$, we define the dimensionless \textbf{free-energy-weighted autonomy index} $\chi_{\text{auto}} \in [0, 1]$ as:
+\begin{equation}
+\chi_{\text{auto}} \coloneqq \frac{\sum_{j \in I_{\text{core}}} \alpha_j \, \mathcal{W}_{\text{int}, j}(x, \Theta)}{\sum_{j \in I_{\text{core}}} \alpha_j \, \Big(\mathcal{W}_{\text{int}, j}(x, \Theta) + \mathcal{R}_{\text{ext}, j}\Big)} \in [0, 1],
+\label{eq:chi_auto_weighted}
+\end{equation}
+with the convention $\chi_{\text{auto}} \coloneqq 0$ in the degenerate case where both internal fabrication and external repair fluxes vanish identically.
+
+\paragraph{Consistent Formulation of $\chi_{\text{auto}}$ in a Two-Constraint Auxotrophic Extension:}
+To illustrate Eq.~\eqref{eq:chi_auto_weighted} without algebraic overdetermination, extend the Section~\ref{sec:toy_model} model to contain a primary metabolic machinery $\theta_1$ and an essential catalytic cofactor $\theta_2$ (such as an essential vitamin or amino acid). The catalytic work flux requires both components: $J_w(x, \theta_1, \theta_2) = k_w \frac{\theta_2}{K_2 + \theta_2} \theta_1 x$. Primary machinery $\theta_1$ is synthesized strictly endogenously ($\mathcal{W}_{\text{int}, 1} = \eta_1 J_w$), whereas cofactor $\theta_2$ is synthesized endogenously at rate $\mathcal{W}_{\text{int}, 2} = (1 - \rho)\eta_2 J_w$ and supplemented by an exogenous import flux $\mathcal{R}_{\text{ext}, 2} = j_{\text{ext}} \ge 0$, where $\rho \in [0, 1]$ represents the fraction of biosynthetic capacity missing from the organism's genome:
+\begin{align}
+\dot{\theta}_1 &= \varepsilon \Big[ \eta_1 J_w(x, \theta_1, \theta_2) - \gamma_1 \theta_1 \Big], \label{eq:two_theta1} \\
+\dot{\theta}_2 &= \varepsilon \Big[ (1 - \rho)\eta_2 J_w(x, \theta_1, \theta_2) - \gamma_2 \theta_2 + j_{\text{ext}} \Big]. \label{eq:two_theta2}
+\end{align}
+At any non-trivial DKS steady state ($\dot{\theta}_1 = \dot{\theta}_2 = 0$), Eq.~\eqref{eq:two_theta1} fixes $J_w^* = \frac{\gamma_1 \theta_1^*}{\eta_1}$, uniquely determining the steady-state endogenous fabrication rates:
+\begin{equation}
+\mathcal{W}_{\text{int}, 1}^* = \gamma_1 \theta_1^*, \qquad \mathcal{W}_{\text{int}, 2}^* = (1 - \rho)\frac{\eta_2 \gamma_1}{\eta_1}\theta_1^*.
+\label{eq:w_int_steady}
+\end{equation}
+Steady-state cofactor turnover satisfies $\gamma_2 \theta_2^* = \mathcal{W}_{\text{int}, 2}^* + j_{\text{ext}}$. Substituting Eq.~\eqref{eq:w_int_steady} into Eq.~\eqref{eq:chi_auto_weighted} gives the exact analytical autonomy index:
+\begin{equation}
+\chi_{\text{auto}}(\rho, j_{\text{ext}}) = \frac{\alpha_1 \gamma_1 \theta_1^* + \alpha_2 (1 - \rho)\frac{\eta_2 \gamma_1}{\eta_1}\theta_1^*}{\alpha_1 \gamma_1 \theta_1^* + \alpha_2 (1 - \rho)\frac{\eta_2 \gamma_1}{\eta_1}\theta_1^* + \alpha_2 j_{\text{ext}}}.
+\label{eq:chi_exact_calc}
+\end{equation}
+When external supply covers the fractional deficit $\rho$ of total steady-state cofactor turnover ($j_{\text{ext}} = \rho \frac{\eta_2 \gamma_1}{\eta_1}\theta_1^*$), Eq.~\eqref{eq:chi_exact_calc} simplifies cleanly to:
+\begin{equation}
+\chi_{\text{auto}}(\rho) = 1 - \frac{\rho \, \alpha_2 \gamma_2 \theta_2^*}{\alpha_1 \gamma_1 \theta_1^* + \alpha_2 \gamma_2 \theta_2^*}.
+\label{eq:chi_simplified}
+\end{equation}
+Evaluated jointly with the dynamical viability margin $\mu_v(s)$, the pair $(\mu_v, \chi_{\text{auto}})$ cleanly classifies five major biological borderline cases (Figure~\ref{fig:autonomy_index_borderline}):
+
+\begin{enumerate}
+    \item \textbf{Vitamin Auxotrophy in Free-Living Organisms and Minimal Genomes ($\chi_{\text{auto}} \to 1$ versus intermediate $\chi_{\text{auto}}$):} In humans lacking functional \textit{GULO} for ascorbate (Vitamin~C) synthesis ($\rho = 1$ for cofactor $\theta_2$), daily dietary replacement requires $\sim 90\,\text{mg/day} \approx 0.51\,\text{mmol/day}$ (molar mass $176.12\,\text{g/mol}$). At standard biosynthetic free-energy equivalents ($\sim 10^2\text{--}10^3\,\text{kJ/mol}$), trace ascorbate turnover corresponds to $\alpha_2 \gamma_2 \theta_2^* \sim 10^{-5}\text{--}10^{-4}\,\text{W}$, whereas whole-body cellular protein and membrane turnover power is $\alpha_1 \gamma_1 \theta_1^* \sim 20\text{--}30\,\text{W}$ (within a $\sim 80\,\text{W}$ basal metabolic budget). Consequently, $r_P \coloneqq \frac{\alpha_2 \gamma_2 \theta_2^*}{\alpha_1 \gamma_1 \theta_1^*} \sim 10^{-5} \ll 10^{-2}$, yielding $\chi_{\text{auto}} > 0.9999$: the organism preserves a robust endogenous viability kernel $\mathcal{K}_v(\mathcal{E}_{\text{diet}}) \neq \emptyset$ provided dietary ascorbate is supplied ($j_{\text{ext}} > 0$). By contrast, engineered minimal-genome bacteria such as \textit{Mycoplasma mycoides} JCVI-syn3.0 \citep{hutchison2016design} rely exogenously on rich defined media for multiple amino acids, lipids, and nucleotides, depressing $\chi_{\text{auto}}$ substantially below unity and restricting $\mathcal{K}_v$ to nutritionally enriched environments.
+    \item \textbf{Obligate Endosymbionts and Nested Ecological Closure (\textit{Buchnera aphidicola}):} Because intracellular \textit{Buchnera} exchanges metabolites across an evolutionarily modified, porous boundary envelope with the host bacteriocyte, its isolated viability boundary $\mathcal{K}_v^{\text{indiv}}(\mathcal{E}_{\text{bacteriocyte}})$ shifts inward: \textit{Buchnera} synthesizes essential amino acids for its aphid host while importing non-essential amino acids and cell-envelope precursors ($\mathcal{R}_{\text{ext}, j} > 0$ across a substantial fraction of $\Theta_{\text{core}}$, yielding an intermediate individual $\chi_{\text{auto}}^{\text{indiv}}$) \citep{shigenobu2000genome}. However, for the coupled holobiont boundary enclosing $\Theta_{\text{holo}} = (\Theta_{\text{aphid}}, \Theta_{\text{Buchnera}})$, the cross-feeding fluxes become internal work terms $\mathcal{W}_{\text{int}}^{\text{holo}}$, restoring $\chi_{\text{auto}}^{\text{holo}} \to 1$ \citep{moreno2015biological}.
+    \item \textbf{Dormancy, Endospores, and Cryptobiosis ($\mathcal{W}_{\text{int}}, \Gamma \propto \varepsilon_{\text{glass}} \to 0^+$):} When bacterial endospores or tardigrades encounter a time-varying dehydration crisis ($s(t) < s_{\text{crit}}$), they undergo an active transition into a vitrified cytoplasmic state $x_{\text{glass}}$ in which both internal turnover and thermal constraint degradation are kinetically arrested: $\Gamma(x_{\text{glass}}, \Theta_{\text{spore}}) = \varepsilon_{\text{glass}} \Gamma_0(\Theta)$ with $0 < \varepsilon_{\text{glass}} \ll 1$. Although $\mu_v(s(t)) < 1$ during desiccation permits no steady-state DKS growth and pauses active turnover, kinetic arrest stretches the collapse time $\tau_{\text{collapse}} \sim (\varepsilon \, \varepsilon_{\text{glass}} \gamma)^{-1}$ by orders of magnitude, trapping $\theta(t)$ safely above the permissive saddle threshold $\theta_{\text{crit}}(s_0)$ while preserving the macromolecular core's active-state self-fabrication capacity ($\chi_{\text{auto}}^{\text{active}} \to 1$ upon rehydration to $\mu_v(s_0) > 1$).
+    \item \textbf{Xenobots as Transiently Viable Explants ($\mu_v(\mathcal{E}_{\text{buffer}}) = 0$ with finite initial $x(0)$):} Multicellular Xenobots \citep{kriegman2020scalable} are surgically assembled from already-autonomous \textit{Xenopus laevis} embryonic cells. Placed in standard saline buffer lacking nutrient import ($s_{\text{ext}} = 0$), they exhibit $\mu_v(\mathcal{E}_{\text{buffer}}) = 0 < 1$ and an empty asymptotic viability kernel ($\mathcal{K}_v(\mathcal{E}_{\text{buffer}}) = \emptyset$). Nevertheless, because they start with large finite intracellular maternal yolk reserves ($x(0) = x_{\text{yolk}} \gg x_{\text{req}}$), transient internal synthesis ($\chi_{\text{auto}}(t) > 0$) continues for 7--14 days while $x(t) > x_{\text{req}}$, before yolk exhaustion drives $x(t) < x_{\text{req}}$, $\theta$ crosses $\theta_{\text{crit}}$, and the explant disintegrates.
+    \item \textbf{Viruses ($\mu_v = 0, \, \chi_{\text{auto}} = 0$):} Extracellular virions are metabolically inert nucleoprotein particles ($\mathcal{W}_{\text{int}} \equiv \mathbf{0}$, $\chi_{\text{auto}} = 0$, $\mathcal{K}_v = \emptyset$); only upon infection does the composite host--virus \textit{virocell} redirect the internal work flux $\mathcal{W}_{\text{int}}^{\text{host}}$ of an already-autonomous host cell to synthesize viral components.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_autonomy_index_borderline.png}
+\caption{\textbf{Free-energy-weighted autonomy index $\chi_{\text{auto}}$, auxotrophy sensitivity, and biological borderline classification.} \textbf{(A)} Analytical sensitivity curves $\chi_{\text{auto}}(\rho) = 1 - \rho r_P / (1 + r_P)$ from Eq.~\eqref{eq:chi_simplified} across cofactor-to-core turnover power ratios $r_P \coloneqq \alpha_2\gamma_2\theta_2^*/(\alpha_1\gamma_1\theta_1^*)$, illustrating human Vitamin~C auxotrophy ($\chi_{\text{auto}} > 0.9999$) and holobiont restoration ($\chi_{\text{auto}}^{\text{holo}} \to 1$). \textbf{(B)} Conceptual phase-plane classification map in $(\mu_v, \chi_{\text{auto}})$ anchoring all zero-self-fabrication entities ($\eta = 0 \implies s_{\text{crit}} = \infty \implies \mu_v = 0, \chi_{\text{auto}} = 0$: robots, Deep RL/LLMs, in-silico active inference, and extracellular virions) at the origin, alongside transient explants (Xenobots at $\mu_v = 0$), kinetically arrested cryptobiosis (open diamond marking preserved active-state capacity $\chi_{\text{auto}}^{\text{active}} \to 1$), obligate endosymbionts, and autonomous living agents ($\mu_v > 1$, $\chi_{\text{auto}} \to 1$).}
+\label{fig:autonomy_index_borderline}
+\end{figure}
+
+\subsection{Computational Autopoiesis, Deep RL, and the Free Energy Principle}
+\label{sec:in_silico}
+
+\begin{table}[tbp]
+\centering
+\caption{Systematic Demarcation Between Cybernetic Automation and Biological Autonomy.}
+\label{tab:automation_vs_autonomy}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.75cm} Y Y @{}}
+\toprule
+\textbf{Analytical Dimension} & \textbf{Cybernetic Automation (Machines \& AI)} & \textbf{Biological Autonomy (Living Agents)} \\
+\midrule
+Slow Constraint Dynamics ($\dot{\Theta}$) & $\mathcal{W}_{\text{int}} \equiv \mathbf{0}$, $\Gamma > \mathbf{0}$; hardware persistence relies entirely on exogenous maintenance $\mathcal{R}_{\text{ext}} > \mathbf{0}$ ($\mu_v = 0$, $\chi_{\text{auto}} = 0$). & $\mathcal{R}_{\text{ext}} \equiv \mathbf{0}$ for core machinery ($\chi_{\text{auto}} \to 1$); sustained via internal work--constraint cycles ($\mathcal{W}_{\text{int}} \approx \Gamma > \mathbf{0}$). \\
+\addlinespace[4pt]
+Origin of Viability \& Setpoints & Safe sets $K_{\text{ext}}$ (CBFs), loss functions $\mathcal{L}$, and primary setpoints $r_{\text{ext}}$ are externally stipulated by designers. & Endogenous viability kernel $\mathcal{K}_v = (\mathcal{X}\times\pmb{\Theta}) \setminus \mathcal{B}_{\text{extinct}}$; local setpoints $r_{\text{der}}(\Theta)$ are derived and physical \citep{farnsworth2025homeostatic}. \\
+\addlinespace[4pt]
+Spatial Boundary ($\mathcal{B}$) & Externally manufactured casing; arbitrary system boundaries (Technosphere) lack local self-assembly. & Topological boundary $\mathcal{B} \subset \Theta_{\text{core}}$ is internally synthesized and bounds diffusive loss $d_x(\mathcal{B})$. \\
+\addlinespace[4pt]
+Micro-Scale Computation ($\tau_{\text{micro}}$) & Can exhibit high $C_\mu$ and Turing irreducibility, yet decoupled from hardware fabrication ($\mathcal{V}_{\text{endo}} = 0$). & Computationally irreducible unfolding coupled to $\dot{\Theta}$; causal states $\sigma_i$ carry endogenous value $\mathcal{V}_{\text{endo}}(\sigma_i) > 0$. \\
+\addlinespace[4pt]
+Macro-Scale Adaptation \& Evolution ($\tau_{\text{macro}}$) & Fixed functional architecture $\mathcal{L}_0$ unless externally reprogrammed; virtual simulations do not fabricate host hardware $\Theta_{\text{CPU}}$. & Stress-gated ultrastable parameter rescue (Proposition~\ref{prop:ultrastable_rescue}) and physical affordance recruitment expanding $\mathcal{L}_0 \to \mathcal{L}_1$ (Thesis~\ref{thesis:oee}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Simulation versus Realization in Computational Autopoiesis:}
+In cellular automaton models of autopoiesis \citep{varela1974autopoiesis, beer2004autopoiesis}, virtual structures such as gliders maintain spatial boundaries and regenerate state patterns within the lattice. Through Pattee's distinction between \textbf{simulation} and \textbf{realization} \citep{pattee1995artificial}, our slow--fast framework clarifies that while a glider simulates closure within virtual variables $x_{\text{sim}}(t)$, the physical silicon hardware and clock gates $\Theta_{\text{CPU}}$ hosting the grid receive zero internal fabrication from the glider ($\mathcal{W}_{\text{int}}(x_{\text{sim}}, \Theta_{\text{CPU}}) \equiv \mathbf{0}$, $\chi_{\text{auto}}^{\text{physical}} = 0$), as summarized in Table~\ref{tab:automation_vs_autonomy}.
+
+\paragraph{Deep RL, Foundation Models, and In-Silico Active Inference:}
+Similarly, in contemporary Deep RL agents, Large Language Models, and \textit{in-silico} implementations of the Free Energy Principle (FEP) and Active Inference \citep{friston2010free, friston2013life}, statistical Markov blankets and prior preferences $p(x \mid m)$ do not constitute self-fabricating physical boundaries \citep{raja2021markov, di2022laying}. Because $\mathcal{W}_{\text{int}}(x, \Theta_{\text{CPU}}) \equiv \mathbf{0}$, crossing a programmed failure threshold in RAM does not dissolve the processor, and internal states carry zero endogenous constraint-fabrication value ($\mathcal{V}_{\text{endo}}(\sigma_i) = 0$) regardless of statistical complexity $C_\mu$.
+
+\vspace{-0.5em}
+\subsection{Design Principles for Authentic Synthetic Agency}
+
+Our analysis is non-vitalistic and constructive: to cross the threshold $\chi_{\text{auto}} > 0$ with $\mathcal{K}_v(\mathcal{E}) \neq \emptyset$, synthetic systems must transition from pure software on fixed digital hardware to soft-matter, wetware, or chemo-mechanical architectures in which: (1) internal metabolic processes extract environmental free energy to synthesize and repair the system's own catalytic core and boundary ($\mathcal{W}_{\text{int}}(x, \Theta) \ge \Gamma(\Theta) > \mathbf{0}$), (2) regulatory sub-constraints $\mathcal{C}_{\text{reg}} \subset \Theta$ couple $\epsilon$-machine causal states to net constraint regeneration ($\mathcal{V}_{\text{endo}}(\sigma_i) > 0$), and (3) configuration-gated ultrastable exploration (Proposition~\ref{prop:ultrastable_rescue}) enables autonomous recovery when environmental shifts threaten viability.
+
+% ============================================================================
+% SECTION 6: CONCLUSION
+% ============================================================================
+\vspace{-0.6em}
+\section{Conclusion}
+\label{sec:conclusion}
+
+The demarcation between automation and autonomy is a fundamental divide in causal architecture and thermodynamic organization captured by the slow--fast coupling between fast states $x(t)$ and slow constraints $\Theta(t)$. Automated machines operate under first-order heteronomy: their fast states track exogenous setpoints or optimize designer-specified cost functions within pre-defined state spaces, while their slow physical hardware performs zero internal fabrication ($\mathcal{W}_{\text{int}} \equiv \mathbf{0}$, $\mu_v = 0$, $\chi_{\text{auto}} = 0$) and persists solely through external maintenance $\mathcal{R}_{\text{ext}} > \mathbf{0}$.
+
+Autonomous biological organisms, by contrast, instantiate \textit{the loop that binds itself}. At the level of basic constitutive autonomy, a minimal closed core of catalytic and boundary constraints far from thermodynamic equilibrium ($\mathcal{W}_{\text{int}} \approx \Gamma > \mathbf{0}$ with $\mathcal{R}_{\text{ext}} = \mathbf{0}$) generates an endogenous viability kernel $\mathcal{K}_v(\mathcal{E})$ as the complement of the basin of structural extinction, along with derived physical setpoints $r_{\text{der}}(\Theta)$ above a critical environmental saddle-node threshold $s_{\text{crit}}$, forming a double-well effective viability landscape with positive resilience depth $\Delta V_{\text{life}}(s) > 0$. At the level of extended agential autonomy, micro-scale physiological regulation ($\tau_{\text{micro}}$) couples computationally irreducible dynamics and $\epsilon$-machine causal states to physical constraint fabrication ($\mathcal{V}_{\text{endo}} > 0$). Across macro-evolutionary timescales ($\tau_{\text{macro}}$), configuration-gated ultrastable exploration rescues viability during existential crises, while recruiting unrepresented physical affordances expands functional state descriptions into the adjacent possible, driving open-ended evolution.
+
+\enlargethispage{0.5\baselineskip}
+\vspace{-1.05em}
+\section*{Data and Code Availability}
+All formal Lean~4 proofs (\texttt{lean\_verification/}), reproducible simulation and figure scripts (\texttt{scripts/}), and figures (\texttt{figures/}) are publicly archived at \url{https://github.com/poria-azadi96/The-Loop-That-Binds-Itself} and summarized in Appendix~\ref{sec:appendix_code} and Table~\ref{tab:verification_map}. No experimental datasets were generated or analyzed.
+
+\vspace{-1.15em}
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Poria Azadi:} Conceptualization, Methodology, Formal analysis, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\vspace{-1.15em}
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\vspace{-1.15em}
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+% ============================================================================
+% REFERENCES (STRICT HARVARD ALPHABETICAL ORDER)
+% ============================================================================
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem[Ames et al.(2019)]{ames2019control}
+Ames, A. D., Coogan, S., Egerstedt, M., Notomista, G., Sreenath, K., \& Tabuada, P. (2019). Control barrier functions: Theory and applications. In \textit{2019 18th European Control Conference (ECC)} (pp. 3420--3431). IEEE.
+
+\bibitem[Ashby(1952)]{ashby1952design}
+Ashby, W. R. (1952). \textit{Design for a Brain}. Chapman \& Hall, London.
+
+\bibitem[Ashby(1956)]{ashby1956introduction}
+Ashby, W. R. (1956). \textit{An Introduction to Cybernetics}. Chapman \& Hall, London.
+
+\bibitem[Aubin(1991)]{aubin1991viability}
+Aubin, J.-P. (1991). \textit{Viability Theory}. Birkh\"{a}user, Boston.
+
+\bibitem[Azadi(2025)]{azadi2025computational}
+Azadi, P. (2025). Computational irreducibility as the foundation of agency: A formal model connecting undecidability to autonomous behavior in complex systems. \textit{BioSystems}, 256, 105563. \url{https://doi.org/10.1016/j.biosystems.2025.105563}
+
+\bibitem[Azadi(2026)]{azadi2026genesis}
+Azadi, P. (2026). The computational genesis of a self: Representational time and self-modeling in living systems. \textit{BioSystems}, 270, 105990. \url{https://doi.org/10.1016/j.biosystems.2026.105990}
+
+\bibitem[Barandiaran et al.(2009)]{barandiaran2009defining}
+Barandiaran, X. E., Di Paolo, E., \& Rohde, M. (2009). Defining agency: Individuality, normativity, asymmetry, and spatio-temporality in action. \textit{Adaptive Behavior}, 17(5), 367--386.
+
+\bibitem[Barandiaran \& Egbert(2014)]{barandiaran2014normativity}
+Barandiaran, X. E., \& Egbert, M. D. (2014). Norm-establishing and norm-following in autonomous agency. \textit{Artificial Life}, 20(1), 5--28.
+
+\bibitem[Barkai \& Leibler(1997)]{barkai1997robustness}
+Barkai, N., \& Leibler, S. (1997). Robustness in simple biochemical networks. \textit{Nature}, 387(6636), 913--917.
+
+\bibitem[Bedau et al.(1998)]{bedau1998classification}
+Bedau, M. A., Snyder, E., \& Packard, N. H. (1998). A classification of long-term evolutionary dynamics. In \textit{Artificial Life VI} (pp. 228--237). MIT Press, Cambridge, MA.
+
+\bibitem[Beer(2004)]{beer2004autopoiesis}
+Beer, R. D. (2004). Autopoiesis and cognition in the game of life. \textit{Artificial Life}, 10(3), 309--326.
+
+\bibitem[Bich et al.(2016)]{bich2016biological}
+Bich, L., Mossio, M., Ruiz-Mirazo, K., \& Moreno, A. (2016). Biological regulation: Controlling the system from within. \textit{Biology \& Philosophy}, 31(2), 237--265.
+
+\bibitem[Conant \& Ashby(1970)]{conant1970every}
+Conant, R. C., \& Ashby, W. R. (1970). Every good regulator of a system must be a model of that system. \textit{International Journal of Systems Science}, 1(2), 89--97.
+
+\bibitem[Crutchfield(1994)]{crutchfield1994calculi}
+Crutchfield, J. P. (1994). The calculi of emergence: Computation, dynamics and induction. \textit{Physica D: Nonlinear Phenomena}, 75(1--3), 11--54.
+
+\bibitem[Crutchfield(2012)]{crutchfield2012between}
+Crutchfield, J. P. (2012). Between order and chaos. \textit{Nature Physics}, 8(1), 17--24.
+
+\bibitem[Di Paolo(2005)]{di2005autopoiesis}
+Di Paolo, E. A. (2005). Autopoiesis, adaptivity, teleology, agency. \textit{Phenomenology and the Cognitive Sciences}, 4(4), 429--452.
+
+\bibitem[Di Paolo et al.(2022)]{di2022laying}
+Di Paolo, E. A., Thompson, E., \& Beer, R. D. (2022). Laying down a forking path: Tensions between enaction and the free energy principle. \textit{Philosophy and the Mind Sciences}, 3, 2, 1--39. \url{https://doi.org/10.33735/phimisci.2022.9187}
+
+\bibitem[Farnsworth(2025)]{farnsworth2025homeostatic}
+Farnsworth, K. D. (2025). Homeostatic set-points are physical and foundational to organism autonomy. \textit{BioSystems}, 258, 105634. \url{https://doi.org/10.1016/j.biosystems.2025.105634}
+
+\bibitem[Fenichel(1979)]{fenichel1979geometric}
+Fenichel, N. (1979). Geometric singular perturbation theory for ordinary differential equations. \textit{Journal of Differential Equations}, 31(1), 53--98.
+
+\bibitem[Francis \& Wonham(1976)]{francis1976internal}
+Francis, B. A., \& Wonham, W. M. (1976). The internal model principle of control theory. \textit{Automatica}, 12(5), 457--465.
+
+\bibitem[Friston(2010)]{friston2010free}
+Friston, K. (2010). The free-energy principle: A unified brain theory? \textit{Nature Reviews Neuroscience}, 11(2), 127--138.
+
+\bibitem[Friston(2013)]{friston2013life}
+Friston, K. (2013). Life as we know it. \textit{Journal of the Royal Society Interface}, 10(86), 20130475.
+
+\bibitem[Furusawa \& Kaneko(2003)]{furusawa2003zipf}
+Furusawa, C., \& Kaneko, K. (2003). Zipf's law in gene expression. \textit{Physical Review Letters}, 90(8), 088102.
+
+\bibitem[Furusawa \& Kaneko(2012)]{furusawa2012dynamical}
+Furusawa, C., \& Kaneko, K. (2012). A dynamical-systems view of stem cell biology. \textit{Science}, 338(6104), 215--217.
+
+\bibitem[Hofmeyr(2021)]{hofmeyr2021biochemically}
+Hofmeyr, J.-H. S. (2021). A biochemically-realisable relational model of the self-manufacturing cell. \textit{BioSystems}, 207, 104463.
+
+\bibitem[Hutchison et al.(2016)]{hutchison2016design}
+Hutchison, C. A., Chuang, R.-Y., Noskov, V. N., Assad-Garcia, N., Deerinck, T. J., Ellisman, M. H., et al. (2016). Design and synthesis of a minimal bacterial genome. \textit{Science}, 351(6280), aad6253.
+
+\bibitem[Jaeger \& Haas(2004)]{jaeger2004harnessing}
+Jaeger, H., \& Haas, H. (2004). Harnessing nonlinearity: Predicting chaotic systems and saving energy in wireless communication. \textit{Science}, 304(5667), 78--80.
+
+\bibitem[Kaneko(2006)]{kaneko2006life}
+Kaneko, K. (2006). \textit{Life: An Introduction to Complex Systems Biology}. Springer, Berlin, Heidelberg.
+
+\bibitem[Kaneko \& Ikegami(1992)]{kaneko1992homeochaos}
+Kaneko, K., \& Ikegami, T. (1992). Homeochaos: Dynamic stability of a symbiotic network with population dynamics and evolving mutation rates. \textit{Physica D: Nonlinear Phenomena}, 56(4), 406--429.
+
+\bibitem[Kauffman(1993)]{kauffman1993origins}
+Kauffman, S. A. (1993). \textit{The Origins of Order: Self-Organization and Selection in Evolution}. Oxford University Press, New York.
+
+\bibitem[Kauffman(2000)]{kauffman2000investigations}
+Kauffman, S. A. (2000). \textit{Investigations}. Oxford University Press, New York.
+
+\bibitem[Kauffman(2019)]{kauffman2019world}
+Kauffman, S. A. (2019). \textit{A World Beyond Physics: The Emergence and Evolution of Life}. Oxford University Press, New York.
+
+\bibitem[Kolchinsky \& Wolpert(2018)]{kolchinsky2018semantic}
+Kolchinsky, A., \& Wolpert, D. H. (2018). Semantic information, autonomous agency and non-equilibrium statistical physics. \textit{Interface Focus}, 8(6), 20180041.
+
+\bibitem[Kriegman et al.(2020)]{kriegman2020scalable}
+Kriegman, S., Blackiston, D., Levin, M., \& Bongard, J. (2020). A scalable pipeline for designing reconfigurable organisms. \textit{Proceedings of the National Academy of Sciences}, 117(4), 1853--1859.
+
+\bibitem[Longo et al.(2012)]{longo2012no}
+Longo, G., Mont\'{e}vil, M., \& Kauffman, S. (2012). No entailing laws, but enablement in the evolution of the biosphere. In \textit{Proceedings of the 14th Annual Conference Companion on Genetic and Evolutionary Computation} (pp. 1379--1392).
+
+\bibitem[L\'{o}pez-D\'{i}az \& Gershenson(2025)]{lopez2025closing}
+L\'{o}pez-D\'{i}az, A. J., \& Gershenson, C. (2025). Closing the loop: How semantic closure enables open-ended evolution? \textit{Journal of The Royal Society Interface}, 22(233), 20250784. \url{https://doi.org/10.1098/rsif.2025.0784}
+
+\bibitem[L\'{o}pez-D\'{i}az et al.(2026)]{lopez2026rbn}
+L\'{o}pez-D\'{i}az, A. J., Rivera Torres, P. J., Febres, G. L., \& Gershenson, C. (2026). Characterizing open-ended evolution through undecidability mechanisms in random Boolean networks. \textit{npj Systems Biology and Applications}, 12. \url{https://doi.org/10.1038/s41540-026-00770-8}
+
+\bibitem[Maturana \& Varela(1980)]{maturana1980autopoiesis}
+Maturana, H. R., \& Varela, F. J. (1980). \textit{Autopoiesis and Cognition: The Realization of the Living}. D. Reidel Publishing Company, Dordrecht.
+
+\bibitem[Mont\'{e}vil \& Mossio(2015)]{montevil2015biological}
+Mont\'{e}vil, M., \& Mossio, M. (2015). Biological organisation as closure of constraints. \textit{Journal of Theoretical Biology}, 372, 179--191.
+
+\bibitem[Mora \& Bialek(2011)]{mora2011biological}
+Mora, T., \& Bialek, W. (2011). Are biological systems poised at criticality? \textit{Journal of Statistical Physics}, 144(2), 268--302.
+
+\bibitem[Moreno \& Mossio(2015)]{moreno2015biological}
+Moreno, A., \& Mossio, M. (2015). \textit{Biological Autonomy: A Philosophical and Theoretical Enquiry}. Springer, Dordrecht.
+
+\bibitem[Mossio et al.(2009a)]{mossio2009computable}
+Mossio, M., Longo, G., \& Stewart, J. (2009a). A computable expression of closure to efficient causation. \textit{Journal of Theoretical Biology}, 257(3), 489--498.
+
+\bibitem[Mossio et al.(2009b)]{mossio2009organizational}
+Mossio, M., Saborido, C., \& Moreno, A. (2009b). An organizational account of biological functions. \textit{The British Journal for the Philosophy of Science}, 60(4), 813--841.
+
+\bibitem[Pattee(1982)]{pattee1982cell}
+Pattee, H. H. (1982). Cell psychology: An evolutionary approach to the symbol-matter problem. \textit{Cognition and Brain Theory}, 5(4), 325--341.
+
+\bibitem[Pattee(1995)]{pattee1995artificial}
+Pattee, H. H. (1995). Artificial life needs a real epistemology. In \textit{Advances in Artificial Life} (pp. 23--38). Springer, Berlin, Heidelberg.
+
+\bibitem[Pattee(2001)]{pattee2001physics}
+Pattee, H. H. (2001). The physics of symbols: Bridging the epistemic cut. \textit{BioSystems}, 60(1--3), 5--21.
+
+\bibitem[Pattee \& Sayama(2019)]{pattee2019evolve}
+Pattee, H. H., \& Sayama, H. (2019). Evolved open-endedness, not open-ended evolution. \textit{Artificial Life}, 25(1), 4--8.
+
+\bibitem[Pross(2011)]{pross2011toward}
+Pross, A. (2011). Toward a general theory of evolution: Extending Darwinian theory to inanimate matter. \textit{Journal of Systems Chemistry}, 2(1), 1.
+
+\bibitem[Pross(2012)]{pross2012what}
+Pross, A. (2012). \textit{What is Life? How Chemistry Becomes Biology}. Oxford University Press, Oxford.
+
+\bibitem[Raja et al.(2021)]{raja2021markov}
+Raja, V., Valluri, D., Baggs, E., Chemero, A., \& Anderson, M. L. (2021). The Markov blanket trick: On the scope of the free energy principle and active inference. \textit{Physics of Life Reviews}, 39, 49--72.
+
+\bibitem[Revuz \& Yor(1999)]{revuz1999continuous}
+Revuz, D., \& Yor, M. (1999). \textit{Continuous Martingales and Brownian Motion} (3rd ed.). Springer, Berlin, Heidelberg.
+
+\bibitem[Rosen(1991)]{rosen1991life}
+Rosen, R. (1991). \textit{Life Itself: A Comprehensive Inquiry into the Nature, Origin, and Fabrication of Life}. Columbia University Press, New York.
+
+\bibitem[Ruiz-Mirazo \& Moreno(2004)]{ruiz2004basic}
+Ruiz-Mirazo, K., \& Moreno, A. (2004). Basic autonomy as a fundamental step in the synthesis of life. \textit{Artificial Life}, 10(3), 235--259.
+
+\bibitem[Shigenobu et al.(2000)]{shigenobu2000genome}
+Shigenobu, S., Watanabe, H., Hattori, M., Sakaki, Y., \& Ishikawa, H. (2000). Genome sequence of the endocellular bacterial symbiont of aphids \textit{Buchnera} sp. APS. \textit{Nature}, 407(6800), 81--86.
+
+\bibitem[Tikhonov(1952)]{tikhonov1952systems}
+Tikhonov, A. N. (1952). Systems of differential equations containing small parameters in the derivatives. \textit{Matematicheskii Sbornik}, 31(73), 575--586.
+
+\bibitem[Turing(1936)]{turing1936computable}
+Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. \textit{Proceedings of the London Mathematical Society}, s2-42(1), 230--265.
+
+\bibitem[Varela(1979)]{varela1979principles}
+Varela, F. J. (1979). \textit{Principles of Biological Autonomy}. North Holland, New York.
+
+\bibitem[Varela et al.(1974)]{varela1974autopoiesis}
+Varela, F. G., Maturana, H. R., \& Uribe, R. (1974). Autopoiesis: The organization of living systems, its characterization and a model. \textit{BioSystems}, 5(4), 187--196.
+
+\bibitem[Von Foerster(2003)]{vonfoerster2003understanding}
+Von Foerster, H. (2003). \textit{Understanding Understanding: Essays on Cybernetics and Cognition}. Springer, New York.
+
+\bibitem[Wiener(1948)]{wiener1948cybernetics}
+Wiener, N. (1948). \textit{Cybernetics: Or Control and Communication in the Animal and the Machine}. The Technology Press / John Wiley \& Sons, New York.
+
+\bibitem[Wistow \& Piatigorsky(1987)]{wistow1987recruitment}
+Wistow, G., \& Piatigorsky, J. (1987). Recruitment of enzymes as lens structural proteins. \textit{Science}, 236(4808), 1554--1556.
+
+\bibitem[Wolfram(2002)]{wolfram2002new}
+Wolfram, S. (2002). \textit{A New Kind of Science}. Wolfram Media, Champaign, IL.
+
+\bibitem[Yi et al.(2000)]{yi2000robust}
+Yi, T.-M., Huang, Y., Simon, M. I., \& Doyle, J. (2000). Robust perfect adaptation in bacterial chemotaxis through integral feedback control. \textit{Proceedings of the National Academy of Sciences}, 97(9), 4649--4653.
+
+\end{thebibliography}
+
+% ============================================================================
+% APPENDIX: ANALYTICAL POTENTIAL, REPRODUCIBLE PYTHON CODE, AND LEAN 4 MAP
+% ============================================================================
+\clearpage
+\appendix
+\section{Analytical Potential, Reproducible Simulation, and Lean~4 Verification}
+\label{sec:appendix_code}
+
+Section~\ref{sec:appendix_vbio} states the exact closed-form integration of the effective viability potential $V_{\text{bio}}(\theta; s)$ from Corollary~\ref{cor:energetic_landscape}. Section~\ref{sec:appendix_mc} provides the self-contained Monte Carlo verification script replicating Table~\ref{tab:ultrastable_sim} (Section~\ref{sec:ultrastable_rescue}, Proposition~\ref{prop:ultrastable_rescue}). Section~\ref{sec:appendix_suite} summarizes the companion figure generation scripts (\texttt{scripts/}) and the machine-checked Lean~4 formal verification suite (\texttt{lean\_verification/}).
+
+\subsection{Closed-Form Effective Viability Potential \texorpdfstring{$V_{\text{bio}}(\theta; s)$}{V\_bio(theta; s)}}
+\label{sec:appendix_vbio}
+
+Evaluating the integral in Eq.~\eqref{eq:v_bio_potential} by partial fractions on $\theta \ge 0$ yields the exact closed-form expression verified in Lean~4 (\texttt{Section2\_Prop25.lean}) and against adaptive Gaussian quadrature in \texttt{scripts/fig2\_\allowbreak phase\_\allowbreak bifurcation\_\allowbreak landscape.py}:
+\begin{equation}
+V_{\text{bio}}(\theta; s) = \frac{1}{2}\gamma\theta^2 - \eta k_w s \, \mathcal{I}(\theta),
+\end{equation}
+where for $d_x \neq k_w K_M$,
+\begin{equation}
+\mathcal{I}(\theta) = \frac{\theta}{k_w} + \frac{K_M^2}{d_x - k_w K_M}\ln\!\left(1 + \frac{\theta}{K_M}\right) - \frac{d_x^2}{k_w^2 (d_x - k_w K_M)}\ln\!\left(1 + \frac{k_w \theta}{d_x}\right),
+\end{equation}
+and in the degenerate case $d_x = k_w K_M$,
+\begin{equation}
+\mathcal{I}(\theta) = \frac{1}{k_w}\left[\theta - 2 K_M \ln\!\left(1 + \frac{\theta}{K_M}\right) + \frac{K_M \theta}{K_M + \theta}\right].
+\end{equation}
+
+\subsection{Monte Carlo Simulation Script (Table~\ref{tab:ultrastable_sim} Verification)}
+\label{sec:appendix_mc}
+
+Listing~1 directly verifies all entries in Table~\ref{tab:ultrastable_sim} ($\varepsilon \in \{0.01, 0.05\}$), including the one-sided $95\%$ Wilson score lower bound \texttt{p\_wilson\_lb}; the companion script \texttt{scripts/fig3\_ultrastable\_rescue.py} additionally extends the $\sigma_{\text{explore}}^2 / \varepsilon$ sweep across $\varepsilon \in \{0.01, 0.02, 0.05\}$ to generate Figure~\ref{fig:ultrastable_rescue}(D).
+
+\begin{lstlisting}[language=Python,caption={Reproducible Euler--Maruyama Monte Carlo verification of Table~\ref{tab:ultrastable_sim}.}]
+import numpy as np
+
+# Model kinetic and stoichiometric parameters
+KM = 1.0       # Michaelis constant for precursor import
+DX = 1.0       # Passive metabolic leakage rate
+KW = 1.0       # Catalytic work turnover coefficient
+GAM = 1.0      # Basal degradation rate of constraint theta
+ETA0 = 2.0     # Baseline synthesis efficiency at optimal z = 0
+KAPPA = 1.0    # Curvature of configuration stress sensitivity
+
+XREQ0 = GAM / (ETA0 * KW)
+SMIN = XREQ0 * (np.sqrt(DX) + np.sqrt(KW * KM)) ** 2
+
+
+def xreq(z):
+    """Configuration-dependent required precursor concentration."""
+    return XREQ0 * (1.0 + KAPPA * z ** 2)
+
+
+def run_simulation(sigma, eps, gate='z', n_runs=300, t_final=1200.0,
+                   dt=0.01, z0=0.8, s_high=4.0, s_crisis=2.6, seed=3):
+    """Monte Carlo solver for stress-gated ultrastable rescue."""
+    rng = np.random.default_rng(seed)
+
+    # Phase 1: Relax to pre-crisis DKS steady state at s_high and z = z0
+    x_val, th_val = xreq(z0), 1.0
+    eta_init = ETA0 / (1.0 + KAPPA * z0 ** 2)
+    for _ in range(200000):
+        dx = s_high * th_val / (KM + th_val) - DX * x_val - KW * th_val * x_val
+        dth = 0.02 * (eta_init * KW * th_val * x_val - GAM * th_val)
+        x_val += dt * dx
+        th_val += dt * dth
+    th0_dks = th_val
+
+    # Initialize ensembles for crisis phase
+    x = np.full(n_runs, x_val)
+    th = np.full(n_runs, th0_dks)
+    z = np.full(n_runs, z0)
+
+    # Viable half-width and baseline saddle threshold theta_crit(0)
+    z_viab = np.sqrt((s_crisis - SMIN) / (KAPPA * SMIN))
+    b_opt = ETA0 * KW * s_crisis - GAM * (DX + KW * KM)
+    disc_opt = b_opt ** 2 - 4.0 * (GAM ** 2) * DX * KW * KM
+    th_crit_opt = (b_opt - np.sqrt(disc_opt)) / (2.0 * GAM * KW)
+
+    hit_viable = np.zeros(n_runs, dtype=bool)
+    n_steps = int(t_final / dt)
+    sq_dt = np.sqrt(dt)
+
+    # Phase 2: Crisis integration under Euler-Maruyama
+    for _ in range(n_steps):
+        eta_curr = ETA0 / (1.0 + KAPPA * z ** 2)
+        threshold = xreq(z) if gate == 'z' else XREQ0
+        stress = np.maximum(0.0, threshold - x)
+
+        if sigma > 0.0:
+            z += sigma * stress * sq_dt * rng.standard_normal(n_runs)
+            z = np.where(z > 1.0, 2.0 - z, z)
+            z = np.where(z < -1.0, -2.0 - z, z)
+
+        dx = s_crisis * th / (KM + th) - DX * x - KW * th * x
+        dth = eps * (eta_curr * KW * th * x - GAM * th)
+        x += dt * dx
+        th += dt * dth
+
+        # Pre-collapse entry into viable window
+        hit_viable |= (np.abs(z) < z_viab) & (th > th_crit_opt)
+
+    # Exact survival: inside I_viable and above local theta_crit(z)
+    eta_f = ETA0 / (1.0 + KAPPA * z ** 2)
+    b_f = eta_f * KW * s_crisis - GAM * (DX + KW * KM)
+    disc_f = b_f ** 2 - 4.0 * (GAM ** 2) * DX * KW * KM
+    th_crit_f = np.where(
+        disc_f >= 0.0,
+        (b_f - np.sqrt(np.maximum(disc_f, 0.0))) / (2.0 * GAM * KW),
+        np.inf,
+    )
+    surv_mask = (np.abs(z) < z_viab) & (th > th_crit_f) & (th > 0.2 * th0_dks)
+    surv_frac = np.mean(surv_mask)
+    hit_frac = np.mean(hit_viable)
+    se_surv = np.sqrt(surv_frac * (1.0 - surv_frac) / n_runs)
+    se_hit = np.sqrt(hit_frac * (1.0 - hit_frac) / n_runs)
+    z95 = 1.6448536269514722  # One-sided 95% Wilson normal quantile
+    denom = n_runs + z95 ** 2
+    rad = z95 * np.sqrt(
+        n_runs * surv_frac * (1.0 - surv_frac) + 0.25 * z95 ** 2
+    )
+    p_wilson_lb = (n_runs * surv_frac + 0.5 * z95 ** 2 - rad) / denom
+    return surv_frac, se_surv, hit_frac, se_hit, p_wilson_lb, z_viab
+
+
+if __name__ == '__main__':
+    print("Table 2 Verification: Gate and Parameter Scaling")
+    print("-" * 74)
+    for gate_type in ['z', 'const']:
+        for eps_val in [0.01, 0.05]:
+            for sig_val in [0.0, 0.05, 0.1, 0.3, 1.0]:
+                if gate_type == 'const' and sig_val not in [0.3, 1.0]:
+                    continue
+                surv, se_s, hit, se_h, p_lb, _ = run_simulation(
+                    sigma=sig_val, eps=eps_val, gate=gate_type, seed=3
+                )
+                ratio = (sig_val ** 2) / eps_val
+                print(
+                    f"Gate={gate_type:5s} | eps={eps_val:.2f} | "
+                    f"sig={sig_val:.2f} | sig^2/eps={ratio:6.3f} | "
+                    f"Hit={hit:.2f}+/-{se_h:.2f} | "
+                    f"Surv={surv:.2f}+/-{se_s:.2f} | p_lb95={p_lb:.3f}"
+                )
+\end{lstlisting}
+
+\FloatBarrier
+\clearpage
+\subsection{Companion Figure Suite and Lean~4 Verification Map}
+\label{sec:appendix_suite}
+
+All high-resolution figure images (\texttt{figures/*.png}, 300~DPI, along with vector PDF copies), reproducible Python scripts (\texttt{scripts/}), and formal Lean~4 proofs (\texttt{lean\_verification/}) are archived at \url{https://github.com/poria-azadi96/The-Loop-That-Binds-Itself} and summarized in Table~\ref{tab:verification_map}. Running \texttt{python3 scripts/run\_all.py} regenerates Figures~\ref{fig:phase_bifurcation_landscape}--\ref{fig:autonomy_index_borderline} and cross-checks closed-form $V_{\text{bio}}$ against adaptive quadrature (\texttt{scipy.integrate.quad}, maximum error $< 10^{-14}$). Compiling the Lean~4.37 + Mathlib suite via \texttt{lake build LoopVerify} verifies all 100 theorems and lemmas with zero \texttt{sorry} placeholders across all five modules (note that in \texttt{Section5\_UltrastableRescue.lean}, the configuration curvature $\kappa$ is written as $\alpha$).
+
+\begin{table}[htbp]
+\centering
+\caption{Traceability Map of Analytical Results to Lean~4 Proofs and Reproducible Figure Scripts.}
+\label{tab:verification_map}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{1.65cm} L{3.55cm} L{4.25cm} Y @{}}
+\toprule
+\textbf{Section} & \textbf{Manuscript Result} & \textbf{Lean~4 Module / Key Theorems} & \textbf{Script / Figure Artifact} \\
+\midrule
+Sec.~\ref{sec:cybernetics} & Chemotaxis setpoint, Eq.~\eqref{eq:second_law_decay} absorption, Eqs.~\eqref{eq:extinction_basin}--\eqref{eq:nagumo_rigorous}, Case~1 &
+\texttt{Section2\_Defs.lean}: \newline \texttt{\scriptsize death\_boundary\_\allowbreak absorbing\_*}, \newline \texttt{\scriptsize kViable\_eq\_compl\_\allowbreak bExtinct} &
+Architecture schematic in \texttt{figures/fig1.jpg} (Fig.~\ref{fig:architecture}) \\
+\addlinespace[4pt]
+Sec.~\ref{sec:toy_model} & Eqs.~\eqref{eq:toy_fast}--\eqref{eq:v_bio_potential}, Prop.~\ref{prop:toy_viability}, Rem.~\ref{rem:boundary_rupture}, 2D collapse, Cor.~\ref{cor:energetic_landscape} &
+\texttt{Section2\_Prop25.lean}: \newline \texttt{\scriptsize subcritical\_full\_2D\_\allowbreak collapse}, \texttt{\scriptsize critical\_fold\_semi\_\allowbreak stable}, \newline \texttt{\scriptsize rupturing\_boundary\_\allowbreak extension}, \texttt{\scriptsize V\_bio\_landscape\_\allowbreak classification} &
+\texttt{\scriptsize fig2\_phase\_\allowbreak bifurcation\_\allowbreak landscape.py} \newline (\texttt{\scriptsize fig2\_*.png}, Fig.~\ref{fig:phase_bifurcation_landscape}) \\
+\addlinespace[4pt]
+Secs.~\ref{sec:micro} \& \ref{sec:closure_synthesis} & Prop.~\ref{prop:micro_irreducibility}, Eqs.~\eqref{eq:epsilon_equivalence}--\eqref{eq:semiotic_value_simplified}, Eq.~\eqref{eq:rosen_mr_exact} &
+\texttt{Section3\_4\_\allowbreak MicroMacro.lean}: \newline \texttt{\scriptsize asymptotic\_viability\_\allowbreak undecidable}, \newline \texttt{\scriptsize endo\_semiotic\_\allowbreak valuation\_exact} &
+Table~\ref{tab:closure_comparison} conceptual synthesis \\
+\addlinespace[4pt]
+Sec.~\ref{sec:ultrastable_rescue} & Prop.~\ref{prop:ultrastable_rescue}, Table~\ref{tab:ultrastable_sim} &
+\texttt{Section5\_\allowbreak UltrastableRescue.lean}: \newline \texttt{\scriptsize viability\_capture\_\allowbreak and\_locking}, \newline \texttt{\scriptsize uniform\_diffusivity\_\allowbreak repair}, \texttt{\scriptsize markov\_rescue\_\allowbreak asymptotic} &
+\texttt{\scriptsize fig3\_ultrastable\_\allowbreak rescue.py} \newline (\texttt{\scriptsize fig3\_*.png}, Fig.~\ref{fig:ultrastable_rescue}) \\
+\addlinespace[4pt]
+Sec.~\ref{sec:autonomy_index} & Eqs.~\eqref{eq:chi_auto_weighted}--\eqref{eq:chi_simplified}, auxotrophy \& borderline cases &
+\texttt{Section6\_Auxotrophy.lean}: \newline \texttt{\scriptsize steady\_state\_chiAuto}, \newline \texttt{\scriptsize vitamin\_auxotrophy\_\allowbreak bound}, \newline \texttt{\scriptsize cryptobiosis\_\allowbreak collapse\_time} &
+\texttt{\scriptsize fig4\_autonomy\_\allowbreak index\_\allowbreak borderline.py} \newline (\texttt{\scriptsize fig4\_*.png}, Fig.~\ref{fig:autonomy_index_borderline}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

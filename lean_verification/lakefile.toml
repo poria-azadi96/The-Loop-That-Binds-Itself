@@ -1,0 +1,12 @@
+name = "LoopVerify"
+version = "0.1.0"
+defaultTargets = ["LoopVerify"]
+
+[[lean_lib]]
+name = "LoopVerify"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "a495318fed6482b3c90df686de5131b46a70fd5b"
